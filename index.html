@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExxonMobil Project Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  /* ExxonMobil Brand */
+  --primary:#005EB8;--primary-dark:#003DA5;--primary-light:#4A90D9;
+  --accent:#F0A500;--success:#1A8C4E;--warning:#F0A500;--danger:#B85C00;
+  --purple:#005EB8;--orange:#F0A500;
+  /* Dark theme backgrounds — deep navy */
+  --bg-900:#060D1A;--bg-800:#0A1628;--bg-700:#0E2040;--bg-600:#152E58;--bg-500:#1E3F70;
+  --border:rgba(0,93,184,0.25);
+  --text-100:#F5F7FA;--text-200:#C8D4E8;--text-300:#8FA8C8;--text-400:#5A7A9E;
+  --glass:rgba(0,93,184,0.08);--glass-border:rgba(0,93,184,0.3);
+  --shadow:0 4px 24px rgba(0,0,0,0.6);--radius:12px;--radius-lg:18px;--nav-w:260px;
+  /* ExxonMobil red — ONLY for borders/accents, never for text */
+  --emred:#CC0000;
+}
+[data-theme="light"]{--bg-900:#EEF2F8;--bg-800:#FFFFFF;--bg-700:#F4F7FC;--bg-600:#DCE5F0;--bg-500:#C0CEDF;--border:rgba(0,61,165,0.15);--text-100:#001F5B;--text-200:#003DA5;--text-300:#005EB8;--text-400:#5A7A9E;--glass:rgba(255,255,255,0.9);--glass-border:rgba(0,93,184,0.2);--shadow:0 4px 24px rgba(0,61,165,0.12)}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden}
+body{font-family:'Inter',sans-serif;background:var(--bg-900);color:var(--text-100);display:flex;font-size:14px}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bg-500);border-radius:3px}
+#sidebar{width:var(--nav-w);min-height:100vh;background:linear-gradient(180deg,#08142A 0%,#0A1A38 60%,#0C2040 100%);border-right:1px solid rgba(0,93,184,0.3);display:flex;flex-direction:column;transition:width 0.3s;position:fixed;left:0;top:0;bottom:0;z-index:100;overflow:hidden}
+#sidebar.collapsed{width:64px}#sidebar.collapsed .nav-label,#sidebar.collapsed .sidebar-logo-text,#sidebar.collapsed .nav-section-label{display:none}
+#sidebar.collapsed .sidebar-logo{justify-content:center;padding:12px 8px}
+#sidebar.collapsed #sidebar-logo-full{align-items:center}
+#sidebar.collapsed #exxon-wordmark{display:none}
+#sidebar.collapsed #company-name-display{display:none}
+#sidebar.collapsed #sidebar-logo-full::before{content:'EM';font-size:16px;font-weight:900;color:#FFFFFF;letter-spacing:1px;line-height:1}#sidebar.collapsed #exxon-wordmark{display:none}#sidebar.collapsed #company-name-display{display:none}
+.sidebar-logo{padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(204,0,0,0.4)}
+.sidebar-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#CC0000,#003DA5);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:white;flex-shrink:0}
+.sidebar-logo-text h6{font-size:13px;font-weight:700;color:var(--text-100);margin:0}.sidebar-logo-text span{font-size:10px;color:var(--text-400);text-transform:uppercase;letter-spacing:1px}
+.nav-section{padding:8px 0}.nav-section-label{padding:6px 20px 4px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-400)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;border-radius:8px;margin:1px 8px;color:var(--text-300);font-size:13px;font-weight:500;transition:all 0.15s;white-space:nowrap}
+.nav-item:hover{background:var(--glass);color:var(--text-100)}.nav-item.active{background:linear-gradient(135deg,rgba(0,93,184,0.25),rgba(0,61,165,0.15));color:#4A90D9;border-left:3px solid #CC0000;}
+.nav-icon{width:20px;text-align:center;font-size:14px;flex-shrink:0}.nav-badge{margin-left:auto;background:#CC0000;color:white;font-size:10px;padding:1px 6px;border-radius:10px;font-weight:600}
+.sidebar-footer{margin-top:auto;padding:12px 8px;border-top:1px solid rgba(0,93,184,0.3)}
+#main{margin-left:var(--nav-w);flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden;transition:margin-left 0.3s}#main.expanded{margin-left:64px}
+#topbar{height:60px;background:linear-gradient(90deg,#08142A,#0A1A38);border-bottom:2px solid #CC0000;display:flex;align-items:center;padding:0 20px;gap:12px;flex-shrink:0}
+.topbar-toggle{width:32px;height:32px;background:var(--glass);border:1px solid var(--glass-border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-300);transition:all 0.15s}
+.topbar-toggle:hover{background:var(--bg-600);color:var(--text-100)}.topbar-breadcrumb{font-size:13px;color:var(--text-400)}.topbar-breadcrumb span{color:var(--text-100);font-weight:600}
+.search-box{display:flex;align-items:center;background:var(--bg-700);border:1px solid var(--border);border-radius:8px;padding:6px 12px;gap:8px;flex:1;max-width:400px;margin-left:auto}
+.search-box input{background:none;border:none;outline:none;color:var(--text-100);font-size:13px;width:100%}.search-box input::placeholder{color:var(--text-400)}
+.topbar-actions{display:flex;align-items:center;gap:8px;margin-left:12px}
+.topbar-btn{width:34px;height:34px;background:var(--glass);border:1px solid var(--glass-border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-300);font-size:13px;transition:all 0.15s;position:relative}
+.topbar-btn:hover{background:var(--bg-600);color:var(--text-100)}.notif-dot{position:absolute;top:4px;right:4px;width:7px;height:7px;background:#CC0000;border-radius:50%;border:1.5px solid var(--bg-800)}
+.avatar{width:34px;height:34px;background:linear-gradient(135deg,#CC0000,#003DA5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer;color:white}
+#content{flex:1;overflow-y:auto;padding:24px}.page{display:none}.page.active{display:block}
+.card-glass{background:var(--bg-700);border:1px solid rgba(0,93,184,0.2);border-radius:var(--radius-lg);padding:20px;position:relative;overflow:hidden;transition:all 0.2s}
+.kpi-card{background:var(--bg-700);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;transition:all 0.2s}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent-color,#CC0000)}.kpi-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,61,165,0.3)}
+.kpi-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-400)}.kpi-value{font-size:28px;font-weight:800;color:var(--text-100);line-height:1}
+.kpi-sub{font-size:11px;color:var(--text-400)}.kpi-icon{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;opacity:0.8}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.section-title{font-size:16px;font-weight:700;color:var(--text-100)}.section-sub{font-size:12px;color:var(--text-400);margin-top:2px}
+.badge-status{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.status-on-track{background:rgba(16,185,129,0.15);color:#10b981}.status-at-risk{background:rgba(245,158,11,0.15);color:#f59e0b}
+.status-delayed{background:rgba(184,92,0,0.15);color:#B85C00}.status-not-started{background:rgba(100,116,139,0.15);color:#94a3b8}
+.status-completed{background:rgba(59,130,246,0.15);color:#3b82f6}.status-planning{background:rgba(139,92,246,0.15);color:#8b5cf6}
+.priority-critical{background:rgba(184,92,0,0.15);color:#B85C00}.priority-high{background:rgba(245,158,11,0.15);color:#f59e0b}
+.priority-medium{background:rgba(59,130,246,0.15);color:#3b82f6}.priority-low{background:rgba(100,116,139,0.15);color:#94a3b8}
+.progress-bar-custom{height:6px;background:var(--bg-500);border-radius:3px;overflow:hidden}.progress-fill{height:100%;border-radius:3px;transition:width 0.5s}
+.table-custom{width:100%;border-collapse:separate;border-spacing:0}
+.table-custom th{padding:10px 12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-400);background:var(--bg-800);border-bottom:1px solid var(--border);white-space:nowrap}
+.table-custom td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text-200);font-size:13px}.table-custom tr:hover td{background:var(--glass)}.table-custom tr:last-child td{border-bottom:none}
+.project-card{background:var(--bg-700);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;transition:all 0.2s;cursor:pointer}
+.project-card:hover{border-color:#005EB8;transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,93,184,0.2)}
+.project-card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.project-name{font-size:14px;font-weight:700;color:var(--text-100)}.project-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.meta-tag{font-size:11px;padding:2px 8px;background:var(--bg-600);border-radius:4px;color:var(--text-300)}.project-pm{font-size:12px;color:var(--text-400);margin-bottom:8px}
+.project-progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text-400);margin-bottom:4px}
+.project-card-actions{display:flex;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.btn-xs{padding:4px 10px;font-size:11px;border-radius:6px;border:1px solid var(--border);background:var(--glass);color:var(--text-300);cursor:pointer;transition:all 0.15s;font-weight:500}
+.btn-xs:hover{background:var(--bg-600);color:var(--text-100)}.btn-xs.primary{background:rgba(59,130,246,0.15);color:var(--primary-light);border-color:rgba(59,130,246,0.3)}
+.btn-xs.danger{background:rgba(184,92,0,0.1);color:#B85C00;border-color:rgba(184,92,0,0.25)}
+.btn-primary-custom{background:linear-gradient(135deg,#005EB8,#003DA5);color:white;border:none;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.15s}
+.btn-primary-custom:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,93,184,0.5)}
+.btn-secondary-custom{background:var(--glass);border:1px solid var(--border);color:var(--text-200);padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.15s}
+.btn-secondary-custom:hover{background:var(--bg-600);color:var(--text-100)}
+.custom-tabs{display:flex;gap:2px;background:var(--bg-800);padding:4px;border-radius:10px;border:1px solid var(--border);overflow-x:auto}
+.custom-tab{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text-400);transition:all 0.15s}
+.custom-tab:hover{color:var(--text-100)}.custom-tab.active{background:var(--bg-700);color:var(--text-100);box-shadow:0 1px 4px rgba(0,0,0,0.3)}
+#gantt-container{overflow-x:auto;background:var(--bg-700);border-radius:var(--radius);border:1px solid var(--border)}
+.gantt-header-row{display:flex;background:var(--bg-800);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.gantt-task-col{width:240px;min-width:240px;padding:8px 12px;font-size:11px;font-weight:600;color:var(--text-400);border-right:1px solid var(--border);text-transform:uppercase}
+.gantt-timeline-col{flex:1;display:flex}.gantt-month{padding:8px;font-size:11px;font-weight:600;color:var(--text-400);border-right:1px solid var(--border);text-align:center;min-width:100px;flex:1}
+.gantt-row{display:flex;border-bottom:1px solid var(--border);align-items:center;min-height:44px}.gantt-row:hover{background:var(--glass)}.gantt-row.critical .gantt-task-name{color:#B85C00}
+.gantt-task-info{width:240px;min-width:240px;padding:8px 12px;border-right:1px solid var(--border)}.gantt-task-name{font-size:12px;font-weight:600;color:var(--text-200)}.gantt-task-owner{font-size:10px;color:var(--text-400);margin-top:2px}
+.gantt-bar-area{flex:1;position:relative;height:44px;display:flex;align-items:center}
+.gantt-bar{position:absolute;height:22px;border-radius:4px;display:flex;align-items:center;padding:0 8px;font-size:10px;font-weight:600;color:white;overflow:hidden;white-space:nowrap;cursor:pointer;min-width:4px}
+.gantt-bar .bar-progress{position:absolute;left:0;top:0;height:100%;border-radius:4px;opacity:0.35}
+.modal-custom{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-custom.show{display:flex}.modal-box{background:var(--bg-800);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;width:680px;max-width:95vw;max-height:90vh;overflow-y:auto;animation:slideUp 0.25s ease}
+.modal-box.lg{width:900px}@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-header-custom{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.modal-title-custom{font-size:18px;font-weight:700;color:var(--text-100)}.modal-close{background:none;border:none;color:var(--text-400);font-size:18px;cursor:pointer;padding:4px;border-radius:6px}
+.modal-close:hover{color:var(--text-100);background:var(--glass)}
+.form-group-custom{margin-bottom:16px}.form-label-custom{display:block;font-size:12px;font-weight:600;color:var(--text-300);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+.form-control-custom{width:100%;background:var(--bg-700);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text-100);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.15s}
+.form-control-custom:focus{border-color:var(--primary)}.form-control-custom option{background:var(--bg-800)}
+.heatmap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.heatmap-cell{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer;transition:transform 0.1s}.heatmap-cell:hover{transform:scale(1.05)}
+.heat-low{background:rgba(16,185,129,0.3);color:var(--success)}.heat-medium{background:rgba(245,158,11,0.3);color:var(--warning)}.heat-high{background:rgba(204,0,0,0.2);color:#B85C00}
+#toast-container{position:fixed;top:70px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast-custom{background:var(--bg-700);border:1px solid var(--border);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-100);box-shadow:var(--shadow);animation:slideLeft 0.3s ease;min-width:280px;max-width:360px}
+@keyframes slideLeft{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+.toast-success{border-left:3px solid var(--success)}.toast-warning{border-left:3px solid var(--warning)}.toast-danger{border-left:3px solid #CC0000}.toast-info{border-left:3px solid var(--primary)}
+.ai-output{background:var(--bg-900);border:1px solid var(--border);border-radius:10px;padding:16px;font-size:13px;color:var(--text-200);line-height:1.7;white-space:pre-wrap;min-height:80px}
+.ai-typing::after{content:'▋';animation:blink 0.7s infinite;color:var(--primary)}@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filter-select{background:var(--bg-700);border:1px solid var(--border);color:var(--text-200);padding:6px 10px;border-radius:8px;font-size:12px;outline:none;cursor:pointer}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1200px){.grid-4{grid-template-columns:repeat(2,1fr)}}@media(max-width:900px){.grid-3{grid-template-columns:1fr 1fr}.grid-2{grid-template-columns:1fr}}
+@media(max-width:600px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr}#sidebar{display:none}#main{margin-left:0!important}}
+#project-detail{position:fixed;inset:0;background:var(--bg-900);z-index:200;display:none;flex-direction:column;overflow:hidden}#project-detail.show{display:flex}
+.detail-topbar{height:60px;background:var(--bg-800);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;flex-shrink:0}
+.detail-content{flex:1;overflow-y:auto;padding:24px}
+.budget-bar{height:12px;background:var(--bg-500);border-radius:6px;overflow:hidden;margin:8px 0}.budget-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--primary),var(--accent))}.budget-fill.over{background:linear-gradient(90deg,#F0A500,#B85C00)}
+.resource-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.resource-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0}
+.util-bar{flex:1;height:8px;background:var(--bg-500);border-radius:4px;overflow:hidden}.util-fill{height:100%;border-radius:4px;transition:width 0.5s}.util-pct{font-size:12px;font-weight:700;min-width:36px;text-align:right}
+.divider{height:1px;background:var(--border);margin:16px 0}
+
+/* ── TOOLTIPS ── */
+[title]{position:relative;}
+.tt{position:fixed;background:#1e293b;color:#f1f5f9;font-size:11px;font-weight:500;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.15);pointer-events:none;z-index:99999;max-width:220px;line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,0.5);white-space:normal;transition:opacity 0.12s;}
+.tt::before{content:'';position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-bottom:none;border-top-color:#1e293b;}
+[data-theme="light"] .tt{background:#0f172a;color:#f1f5f9;}
+
+
+
+
+/* ExxonMobil brand accent stripe on topbar */
+#topbar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #CC0000 0%, #CC0000 40%, #003DA5 60%, #005EB8 100%);
+}
+#topbar { position: relative; }
+
+/* ExxonMobil red accent on section titles */
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  background: #CC0000;
+  border-radius: 2px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* KPI card hover glow in ExxonMobil blue */
+.kpi-card:hover { box-shadow: 0 8px 24px rgba(0,93,184,0.25); }
+
+/* Card glass subtle left border accent */
+.card-glass { border-left: 1px solid rgba(0,93,184,0.2); }
+
+/* Form focus ExxonMobil blue */
+.form-control-custom:focus { border-color: #005EB8; box-shadow: 0 0 0 2px rgba(0,93,184,0.15); }
+
+/* Custom scrollbar ExxonMobil blue */
+::-webkit-scrollbar-thumb { background: rgba(0,93,184,0.4); }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,93,184,0.6); }
+
+
+/* Firebase sync indicator */
+@keyframes pulse-green {
+  0%,100%{box-shadow:0 0 0 0 rgba(26,140,78,0.4)}
+  50%{box-shadow:0 0 0 5px rgba(26,140,78,0)}
+}
+@keyframes pulse-amber {
+  0%,100%{box-shadow:0 0 0 0 rgba(240,165,0,0.4)}
+  50%{box-shadow:0 0 0 5px rgba(240,165,0,0)}
+}
+#sync-indicator[style*="#1A8C4E"]{animation:pulse-green 2s infinite}
+#sync-indicator[style*="#F0A500"]{animation:pulse-amber 1.5s infinite}
+
+</style>
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, set, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCxVviWDWgq80Jo5TJpEWeEsWBzJE3BIeo",
+      authDomain: "exxonmobil-project-plan.firebaseapp.com",
+      databaseURL: "https://exxonmobil-project-plan-default-rtdb.firebaseio.com",
+      projectId: "exxonmobil-project-plan",
+      storageBucket: "exxonmobil-project-plan.firebasestorage.app",
+      messagingSenderId: "898985794401",
+      appId: "1:898985794401:web:efcd655a154a545f0a0320"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const DATA_PATH = 'pmo/data';
+
+    // Expose Firebase functions to global scope for use in main script
+    window._fbDb = db;
+    window._fbRef = ref;
+    window._fbSet = set;
+    window._fbOnValue = onValue;
+    window._fbGet = get;
+    window._fbDataPath = DATA_PATH;
+    window._fbReady = true;
+
+    // Listen for real-time updates from Firebase
+    const dataRef = ref(db, DATA_PATH);
+    onValue(dataRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        // Merge incoming Firebase data with local state
+        const incoming = typeof data === 'string' ? JSON.parse(data) : data;
+        if (incoming && incoming.projects !== undefined) {
+          // Only update if data changed (avoid re-render loop from our own saves)
+          const incomingStr = JSON.stringify(incoming);
+          if (incomingStr !== window._lastSavedStr) {
+            window.state = { ...window.state, ...incoming };
+            window._lastSavedStr = incomingStr;
+            // Refresh current page
+            if (window._navigateFn) window._navigateFn(window.currentPage);
+            // Update sync indicator
+            const ind = document.getElementById('sync-indicator');
+            if (ind) { ind.style.background='#1A8C4E'; ind.title='Synced with Firebase'; }
+          }
+        }
+      } else {
+        // No data in Firebase yet — push local state up
+        if (window.state && window.state.projects) {
+          window._fbSave();
+        }
+      }
+    }, (error) => {
+      console.error('Firebase sync error:', error);
+      const ind = document.getElementById('sync-indicator');
+      if (ind) { ind.style.background='#B85C00'; ind.title='Sync error — check connection'; }
+    });
+
+    // Save function exposed globally
+    window._fbSave = function() {
+      if (!window._fbDb || !window.state) return;
+      try {
+        const dataToSave = {
+          projects: window.state.projects || [],
+          activities: window.state.activities || [],
+          risks: window.state.risks || [],
+          issues: window.state.issues || [],
+          actions: window.state.actions || [],
+          meetings: window.state.meetings || [],
+          milestones: window.state.milestones || [],
+          changes: window.state.changes || [],
+          resources: window.state.resources || [],
+          settings: window.state.settings || {},
+          _lastUpdated: new Date().toISOString(),
+          _updatedBy: window.state.settings?.director || 'User'
+        };
+        const str = JSON.stringify(dataToSave);
+        window._lastSavedStr = str;
+        set(ref(db, DATA_PATH), dataToSave).then(() => {
+          const ind = document.getElementById('sync-indicator');
+          if (ind) { ind.style.background='#1A8C4E'; ind.title='Saved to Firebase — synced with all users'; }
+        }).catch(err => {
+          console.error('Firebase save error:', err);
+          const ind = document.getElementById('sync-indicator');
+          if (ind) { ind.style.background='#B85C00'; ind.title='Save failed — check internet connection'; }
+          // Fallback to localStorage
+          try { localStorage.setItem('pmo_v4', str); } catch(e) {}
+        });
+      } catch(e) {
+        console.error('Save error:', e);
+      }
+    };
+  </script>
+</head>
+<body>
+<nav id="sidebar">
+  <div class="sidebar-logo" style="padding:12px 16px;border-bottom:1px solid rgba(204,0,0,0.35);">
+    <!-- ExxonMobil Official Logo Recreation -->
+    <div style="display:flex;flex-direction:column;gap:2px;cursor:default;" id="sidebar-logo-full">
+      <!-- Wordmark: EXXON in red/white, MOBIL with red O -->
+      <svg viewBox="0 0 200 38" xmlns="http://www.w3.org/2000/svg" width="180" height="34" id="exxon-wordmark">
+        <!-- EXXON text -->
+        <text x="0" y="26" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" fill="#FFFFFF" letter-spacing="1">EXX</text>
+        <!-- Interlocked X highlight — signature brand element -->
+        <text x="0" y="26" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" fill="none" stroke="#CC0000" stroke-width="0.5" letter-spacing="1">EXX</text>
+        <text x="54" y="26" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" fill="#FFFFFF" letter-spacing="1">ON</text>
+        <!-- Red underline bar — brand signature -->
+        <rect x="0" y="30" width="96" height="3" fill="#CC0000" rx="1"/>
+        <!-- MOBIL text — blue with red O -->
+        <text x="104" y="26" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" fill="#4A90D9" letter-spacing="0.5">M</text>
+        <!-- Red O — ExxonMobil signature -->
+        <text x="128" y="26" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" fill="#CC0000" letter-spacing="0.5">O</text>
+        <text x="150" y="26" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" fill="#4A90D9" letter-spacing="0.5">BIL</text>
+        <!-- Blue underline bar -->
+        <rect x="104" y="30" width="96" height="3" fill="#003DA5" rx="1"/>
+      </svg>
+      <!-- Subtitle -->
+      <div style="font-size:9px;font-weight:600;color:#5A7A9E;text-transform:uppercase;letter-spacing:1.8px;padding-left:1px;margin-top:2px;" id="company-name-display">Project Plan</div>
+    </div>
+  </div>
+  <div style="overflow-y:auto;flex:1;">
+    <div class="nav-section">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item active" title="Dashboard — Portfolio overview, KPIs, alerts & project summary" onclick="navigate('dashboard')"><span class="nav-icon"><i class="fas fa-chart-pie"></i></span><span class="nav-label">Dashboard</span></div>
+      <div class="nav-item" title="Executive View — Strategic charts, budget burn & executive summary report" onclick="navigate('executive')"><span class="nav-icon"><i class="fas fa-briefcase"></i></span><span class="nav-label">Executive View</span></div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Projects</div>
+      <div class="nav-item" title="All Projects — Browse, filter & manage your full project portfolio" onclick="navigate('projects')"><span class="nav-icon"><i class="fas fa-folder-open"></i></span><span class="nav-label">All Projects</span></div>
+      <div class="nav-item" title="Timeline (Gantt) — Interactive Gantt chart with critical path & zoom levels" onclick="navigate('timeline')"><span class="nav-icon"><i class="fas fa-calendar-alt"></i></span><span class="nav-label">Timeline (Gantt)</span></div>
+      <div class="nav-item" title="Milestones — Track key deliverables grouped by overdue, this week & upcoming" onclick="navigate('milestones')"><span class="nav-icon"><i class="fas fa-flag"></i></span><span class="nav-label">Milestones</span></div>
+      <div class="nav-item" title="Dependencies — View critical path tasks, blocked items & activity maps" onclick="navigate('dependencies')"><span class="nav-icon"><i class="fas fa-project-diagram"></i></span><span class="nav-label">Dependencies</span></div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Work</div>
+      <div class="nav-item" title="Activities & Tasks — All project tasks with owner, dates, progress & status" onclick="navigate('activities')"><span class="nav-icon"><i class="fas fa-tasks"></i></span><span class="nav-label">Activities</span></div>
+      <div class="nav-item" title="Action Items — Track decisions, commitments & follow-ups with due dates" onclick="navigate('actions')"><span class="nav-icon"><i class="fas fa-check-circle"></i></span><span class="nav-label">Action Items</span><span class="nav-badge" id="overdue-badge" style="display:none">0</span></div>
+      <div class="nav-item" title="Meetings — Log meeting notes, attendees, decisions & outcomes" onclick="navigate('meetings')"><span class="nav-icon"><i class="fas fa-users"></i></span><span class="nav-label">Meetings</span></div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Risk &amp; Control</div>
+      <div class="nav-item" title="Risks — Risk register with probability × impact heat map (5×5 grid)" onclick="navigate('risks')"><span class="nav-icon"><i class="fas fa-exclamation-triangle"></i></span><span class="nav-label">Risks</span></div>
+      <div class="nav-item" title="Issues — Track open problems with severity, owner & escalation path" onclick="navigate('issues')"><span class="nav-icon"><i class="fas fa-bug"></i></span><span class="nav-label">Issues</span></div>
+      <div class="nav-item" title="Change Requests — Log & approve scope/timeline/budget change requests" onclick="navigate('changes')"><span class="nav-icon"><i class="fas fa-code-branch"></i></span><span class="nav-label">Change Requests</span></div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Resources</div>
+      <div class="nav-item" title="Resource Management — Utilization chart & capacity planning for your team" onclick="navigate('resources')"><span class="nav-icon"><i class="fas fa-user-friends"></i></span><span class="nav-label">Resource Mgmt</span></div>
+      <div class="nav-item" title="Budget — Portfolio & per-project budget vs. spend tracking" onclick="navigate('budget')"><span class="nav-icon"><i class="fas fa-dollar-sign"></i></span><span class="nav-label">Budget</span></div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Intelligence</div>
+      <div class="nav-item" title="AI Insights — Generate portfolio summaries, risk analysis & status reports" onclick="navigate('ai')"><span class="nav-icon"><i class="fas fa-brain"></i></span><span class="nav-label">AI Insights</span></div>
+      <div class="nav-item" title="Reports — Export data, print views & view portfolio trend chart" onclick="navigate('reports')"><span class="nav-icon"><i class="fas fa-file-alt"></i></span><span class="nav-label">Reports</span></div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">System</div>
+      <div class="nav-item" title="Settings — Configure company name, currency & data management" onclick="navigate('settings')"><span class="nav-icon"><i class="fas fa-cog"></i></span><span class="nav-label">Settings</span></div>
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="nav-item" title="Toggle Theme — Switch between dark and light mode" onclick="toggleTheme()"><span class="nav-icon"><i class="fas fa-moon" id="theme-icon"></i></span><span class="nav-label" id="theme-label">Light Mode</span></div>
+  </div>
+</nav>
+<div id="main">
+  <div id="topbar">
+    <div class="topbar-toggle" title="Toggle Sidebar — Expand or collapse the navigation panel" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
+    <div class="topbar-breadcrumb">ExxonMobil / <span id="page-title">Dashboard</span></div>
+    <div class="search-box"><i class="fas fa-search" style="color:var(--text-400);font-size:12px;"></i><input type="text" placeholder="Search projects, tasks..." title="Global Search — Type to search across projects, tasks & owners" id="global-search" oninput="globalSearch(this.value)"></div>
+    <div class="topbar-actions">
+      <!-- Firebase sync indicator -->
+      <div style="display:flex;align-items:center;gap:6px;padding:4px 10px;background:var(--glass);border:1px solid var(--glass-border);border-radius:8px;" title="Firebase sync status">
+        <div id="sync-indicator" style="width:8px;height:8px;border-radius:50%;background:#F0A500;transition:background 0.3s;" title="Connecting to Firebase..."></div>
+        <span style="font-size:11px;color:var(--text-300);font-weight:500;">Live Sync</span>
+      </div>
+      <div class="topbar-btn" title="Alerts — View active project alerts, risks & overdue actions" onclick="showNotifications()" title="Alerts"><i class="fas fa-bell"></i><div class="notif-dot" id="notif-dot"></div></div>
+      <div class="topbar-btn" onclick="exportJSON()" title="Export JSON — Download a full backup of all your PMO data"><i class="fas fa-download"></i></div>
+      <div class="topbar-btn" onclick="importData()" title="Import JSON — Restore data from a previously exported backup file"><i class="fas fa-upload"></i></div>
+      <div class="avatar" title="Open Settings — Configure PMO preferences & manage data" onclick="navigate('settings')">PM</div>
+    </div>
+  </div>
+  <div id="content">
+    <!-- DASHBOARD PAGE -->
+    <div class="page active" id="page-dashboard">
+      <!-- Header -->
+      <div class="section-header" style="margin-bottom:12px;">
+        <div><div class="section-title">Portfolio Dashboard</div><div class="section-sub" id="dashboard-date"></div></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-secondary-custom" title="Refresh Dashboard" onclick="renderDashboard()"><i class="fas fa-sync-alt"></i> Refresh</button>
+          <button class="btn-primary-custom" title="New Project — Open form to create a new project" onclick="openNewProject()"><i class="fas fa-plus"></i> New Project</button>
+        </div>
+      </div>
+      <!-- KPI cards -->
+      <div class="grid-4" style="margin-bottom:14px;" id="kpi-grid"></div>
+      <!-- Charts row -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px;">
+        <div class="card-glass" style="padding:14px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-400);margin-bottom:8px;">Progress by Project</div>
+          <div style="height:180px;"><canvas id="healthChart"></canvas></div>
+        </div>
+        <div class="card-glass" style="padding:14px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-400);margin-bottom:8px;">Status Distribution</div>
+          <div style="height:180px;"><canvas id="statusChart"></canvas></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card-glass" style="padding:14px;flex:1;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-400);">Active Alerts</div>
+              <span id="alert-count" style="font-size:10px;color:var(--text-400);"></span>
+            </div>
+            <div id="alerts-list" style="max-height:75px;overflow-y:auto;"></div>
+          </div>
+          <div class="card-glass" style="padding:14px;flex:1;">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-400);margin-bottom:6px;">Upcoming Milestones</div>
+            <div id="milestones-dash" style="max-height:75px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Portfolio table -->
+      <div class="card-glass" style="padding:14px;">
+        <div class="section-header" style="margin-bottom:10px;">
+          <div style="font-size:13px;font-weight:700;">Portfolio Overview</div>
+          <button class="btn-secondary-custom" title="All Projects" onclick="navigate('projects')"><i class="fas fa-arrow-right"></i> All Projects</button>
+        </div>
+        <div style="overflow-x:auto;max-height:220px;overflow-y:auto;">
+          <table class="table-custom"><thead><tr><th>Project</th><th>PM</th><th>Status</th><th>Progress</th><th>Health</th><th>Due</th><th>Budget</th><th>Priority</th></tr></thead><tbody id="portfolio-tbody"></tbody></table>
+        </div>
+      </div>
+    </div>
+    <!-- EXECUTIVE PAGE -->
+    <div class="page" id="page-executive">
+      <!-- Header row -->
+      <div class="section-header" style="margin-bottom:10px;">
+        <div><div class="section-title">Executive View</div><div class="section-sub">Strategic portfolio intelligence</div></div>
+        <button class="btn-primary-custom" title="Generate executive summary report" onclick="generateExecReport()"><i class="fas fa-brain"></i> Generate Report</button>
+      </div>
+      <!-- KPI strip -->
+      <div id="exec-kpi-strip" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px;"></div>
+      <!-- Charts + panels -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div class="card-glass" style="padding:14px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-400);margin-bottom:8px;">Progress per Project</div>
+          <div style="height:180px;"><canvas id="completionChart"></canvas></div>
+        </div>
+        <div class="card-glass" style="padding:14px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-400);margin-bottom:8px;">Budget vs Spent</div>
+          <div style="height:180px;"><canvas id="budgetChart"></canvas></div>
+        </div>
+        <div class="card-glass" style="padding:14px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-400);margin-bottom:8px;">Project Status</div>
+          <div id="exec-project-list" style="height:180px;overflow-y:auto;"></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+        <div class="card-glass" style="padding:14px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-400);margin-bottom:8px;">Risk Breakdown</div>
+          <div style="height:150px;"><canvas id="riskChart"></canvas></div>
+        </div>
+        <div class="card-glass" style="padding:14px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-400);margin-bottom:8px;">Task Status</div>
+          <div style="height:150px;"><canvas id="taskChart"></canvas></div>
+        </div>
+        <div class="card-glass" style="padding:14px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-400);margin-bottom:8px;">Resource Utilization</div>
+          <div style="height:150px;"><canvas id="utilChart"></canvas></div>
+        </div>
+      </div>
+      <!-- Executive summary -->
+      <div class="card-glass" style="padding:14px;margin-top:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-400);">Executive Summary</div>
+          <button class="btn-xs" onclick="copyExecSummary()" title="Copy to clipboard"><i class="fas fa-copy"></i></button>
+        </div>
+        <div id="exec-summary" style="font-size:12px;color:var(--text-200);line-height:1.7;white-space:pre-wrap;max-height:160px;overflow-y:auto;">Click "Generate Report" to create an executive summary...</div>
+      </div>
+    </div>
+    <!-- PROJECTS PAGE -->
+    <div class="page" id="page-projects">
+      <div class="section-header"><div><div class="section-title">Project Portfolio</div><div class="section-sub" id="projects-count"></div></div><button class="btn-primary-custom" onclick="openNewProject()"><i class="fas fa-plus"></i> New Project</button></div>
+      <div class="filter-row">
+        <select class="filter-select" title="Filter by Status — Show projects matching this status" id="filter-status" onchange="filterProjects()"><option value="">All Status</option><option>On Track</option><option>At Risk</option><option>Delayed</option><option>Not Started</option><option>Completed</option><option>Planning</option></select>
+        <select class="filter-select" title="Filter by Priority — Show projects matching this priority" id="filter-priority" onchange="filterProjects()"><option value="">All Priority</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
+        <select class="filter-select" title="Filter by Phase — Show projects in this lifecycle phase" id="filter-phase" onchange="filterProjects()"><option value="">All Phases</option><option>Initiation</option><option>Planning</option><option>Execution</option><option>Monitoring</option><option>Closure</option></select>
+        <input type="text" class="filter-select" title="Search — Filter projects by name or project manager" id="filter-search" oninput="filterProjects()" placeholder="Search..." style="min-width:180px;">
+      </div>
+      <div id="projects-grid" class="grid-3"></div>
+    </div>
+    <!-- TIMELINE PAGE -->
+    <div class="page" id="page-timeline">
+      <div class="section-header"><div><div class="section-title">Portfolio Timeline (Gantt)</div></div>
+        <div style="display:flex;gap:8px;">
+          <select class="filter-select" title="Zoom Level — Switch Gantt between Monthly, Quarterly or Yearly view" id="gantt-zoom" onchange="renderGantt()"><option value="month">Monthly</option><option value="quarter">Quarterly</option><option value="year">Yearly</option></select>
+          <select class="filter-select" title="Filter by Project — Show Gantt for one project only, or all projects" id="gantt-project" onchange="renderGantt()"><option value="">All Projects</option></select>
+          <button class="btn-primary-custom" title="Refresh Gantt — Reload the timeline with current project and activity data" onclick="renderGantt()"><i class="fas fa-sync"></i> Refresh</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-300);"><span style="width:12px;height:12px;background:#3b82f6;border-radius:2px;display:inline-block;"></span>In Progress</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-300);"><span style="width:12px;height:12px;background:#ef4444;border-radius:2px;display:inline-block;"></span>Critical/Delayed</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-300);"><span style="width:12px;height:12px;background:#10b981;border-radius:2px;display:inline-block;"></span>Completed</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-300);"><span style="width:12px;height:12px;background:#f59e0b;border-radius:2px;display:inline-block;"></span>At Risk</div>
+      </div>
+      <div id="gantt-container"></div>
+    </div>
+    <!-- MILESTONES PAGE -->
+    <div class="page" id="page-milestones">
+      <div class="section-header"><div><div class="section-title">Milestone Tracker</div></div><button class="btn-primary-custom" title="Add Milestone — Create a new key deliverable or checkpoint" onclick="openNewMilestone()"><i class="fas fa-plus"></i> Add Milestone</button></div>
+      <div id="milestones-page-content"></div>
+    </div>
+    <!-- ACTIVITIES PAGE -->
+    <div class="page" id="page-activities">
+      <div class="section-header"><div><div class="section-title">Activities &amp; Tasks</div></div>
+        <div style="display:flex;gap:8px;">
+          <select class="filter-select" title="Filter by Project — Show activities for one project only" id="activity-project-filter" onchange="renderActivities()"><option value="">All Projects</option></select>
+          <button class="btn-primary-custom" title="Add Activity — Create a new task or work package" onclick="openNewActivity()"><i class="fas fa-plus"></i> Add Activity</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;"><table class="table-custom"><thead><tr><th>ID</th><th>Activity</th><th>Owner</th><th>Dept</th><th>Start</th><th>End</th><th>Days</th><th>Status</th><th>Progress</th><th>Priority</th><th>Critical</th><th>Del</th></tr></thead><tbody id="activities-tbody"></tbody></table></div>
+    </div>
+    <!-- ACTIONS PAGE -->
+    <div class="page" id="page-actions">
+      <div class="section-header"><div><div class="section-title">Action Items</div></div><button class="btn-primary-custom" title="Add Action Item — Create a new follow-up, commitment or decision" onclick="openNewAction()"><i class="fas fa-plus"></i> Add Action</button></div>
+      <div class="filter-row">
+        <select class="filter-select" title="Filter by Status — Show only Open, In Progress, Completed or Overdue actions" id="action-status-filter" onchange="renderActions()"><option value="">All Status</option><option>Open</option><option>In Progress</option><option>Completed</option><option value="overdue">Overdue</option></select>
+        <select class="filter-select" title="Filter by Priority — Show only actions of a specific priority level" id="action-priority-filter" onchange="renderActions()"><option value="">All Priority</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
+      </div>
+      <div style="overflow-x:auto;"><table class="table-custom"><thead><tr><th>Action</th><th>Owner</th><th>Due Date</th><th>Status</th><th>Priority</th><th>Category</th><th>Comments</th><th>Actions</th></tr></thead><tbody id="actions-tbody"></tbody></table></div>
+    </div>
+    <!-- MEETINGS PAGE -->
+    <div class="page" id="page-meetings">
+      <div class="section-header"><div><div class="section-title">Meeting Management</div></div><button class="btn-primary-custom" title="Add Meeting — Log a new meeting with notes and decisions" onclick="openNewMeeting()"><i class="fas fa-plus"></i> Add Meeting</button></div>
+      <div id="meetings-list"></div>
+    </div>
+    <!-- RISKS PAGE -->
+    <div class="page" id="page-risks">
+      <div class="section-header"><div><div class="section-title">Risk Register</div></div><button class="btn-primary-custom" title="Add Risk — Log a new risk to the risk register" onclick="openNewRisk()"><i class="fas fa-plus"></i> Add Risk</button></div>
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card-glass"><div class="section-header"><div class="section-title">Risk Heat Map</div><span style="font-size:10px;color:var(--text-400);">Prob (row) x Impact (col)</span></div><div id="risk-heatmap"></div></div>
+        <div class="card-glass"><div class="section-header"><div class="section-title">Risk Summary</div></div><div id="risk-summary"></div></div>
+      </div>
+      <div style="overflow-x:auto;"><table class="table-custom"><thead><tr><th>Risk</th><th>Project</th><th>P</th><th>I</th><th>Severity</th><th>Owner</th><th>Target</th><th>Status</th><th>Mitigation</th><th>Del</th></tr></thead><tbody id="risks-tbody"></tbody></table></div>
+    </div>
+    <!-- ISSUES PAGE -->
+    <div class="page" id="page-issues">
+      <div class="section-header"><div><div class="section-title">Issue Register</div></div><button class="btn-primary-custom" title="Add Issue — Log a new problem or blocker affecting a project" onclick="openNewIssue()"><i class="fas fa-plus"></i> Add Issue</button></div>
+      <div style="overflow-x:auto;"><table class="table-custom"><thead><tr><th>Issue</th><th>Project</th><th>Severity</th><th>Owner</th><th>ETA</th><th>Resolution</th><th>Escalation</th><th>Status</th><th>Del</th></tr></thead><tbody id="issues-tbody"></tbody></table></div>
+    </div>
+    <!-- CHANGES PAGE -->
+    <div class="page" id="page-changes">
+      <div class="section-header"><div><div class="section-title">Change Requests</div></div><button class="btn-primary-custom" title="New Change Request — Submit a formal request to change project scope, timeline or budget" onclick="openNewChange()"><i class="fas fa-plus"></i> New Request</button></div>
+      <div style="overflow-x:auto;"><table class="table-custom"><thead><tr><th>CR ID</th><th>Project</th><th>Requestor</th><th>Date</th><th>Description</th><th>Impact</th><th>Approval</th><th>Del</th></tr></thead><tbody id="changes-tbody"></tbody></table></div>
+    </div>
+    <!-- DEPENDENCIES PAGE -->
+    <div class="page" id="page-dependencies">
+      <div class="section-header"><div><div class="section-title">Dependency Map</div></div></div>
+      <div id="dependencies-content"></div>
+    </div>
+    <!-- RESOURCES PAGE -->
+    <div class="page" id="page-resources">
+      <div class="section-header"><div><div class="section-title">Resource Management</div></div><button class="btn-primary-custom" title="Add Resource — Add a team member to the resource directory for capacity tracking" onclick="openNewResource()"><i class="fas fa-plus"></i> Add Resource</button></div>
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card-glass"><div class="section-header"><div class="section-title">Utilization Chart</div></div><canvas id="resourceUtilChart" height="220"></canvas></div>
+        <div class="card-glass"><div class="section-header"><div class="section-title">Allocation</div></div><div id="resource-allocation-list"></div></div>
+      </div>
+      <div class="card-glass"><div class="section-header"><div class="section-title">Resource Directory</div></div><div id="resource-directory"></div></div>
+    </div>
+    <!-- BUDGET PAGE -->
+    <div class="page" id="page-budget">
+      <div class="section-header"><div><div class="section-title">Budget Management</div></div></div>
+      <div id="budget-content"></div>
+    </div>
+    <!-- AI PAGE -->
+    <div class="page" id="page-ai">
+      <div class="section-header"><div><div class="section-title">AI Insights</div><div class="section-sub">Automated portfolio intelligence</div></div></div>
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card-glass">
+          <div class="section-header"><div class="section-title">Generate Analysis</div></div>
+          <div class="form-group-custom"><label class="form-label-custom">Insight Type</label>
+            <select class="form-control-custom" title="Insight Type — Choose the type of analysis to generate" id="ai-insight-type">
+              <option value="summary">Portfolio Summary</option><option value="risks">Risk Analysis</option>
+              <option value="delays">Delay Analysis</option><option value="priorities">Priorities</option>
+              <option value="workload">Workload Analysis</option><option value="weekly">Weekly Report</option>
+              <option value="monthly">Monthly Report</option><option value="health">Health Assessment</option>
+            </select>
+          </div>
+          <div class="form-group-custom"><label class="form-label-custom">Focus Project</label><select class="form-control-custom" title="Focus Project — Narrow the analysis to a single project, or leave as All Projects" id="ai-project-focus"><option value="">All Projects</option></select></div>
+          <button class="btn-primary-custom" title="Generate — Run AI analysis on your portfolio data and produce a text report" onclick="generateAIInsight()" style="width:100%;justify-content:center;"><i class="fas fa-brain"></i> Generate</button>
+        </div>
+        <div class="card-glass"><div class="section-header"><div class="section-title">Portfolio Stats</div></div><div id="ai-quick-stats"></div></div>
+      </div>
+      <div class="card-glass">
+        <div class="section-header"><div class="section-title">Analysis Output</div><button class="btn-secondary-custom" title="Copy — Copy the generated analysis text to your clipboard" onclick="copyAIOutput()"><i class="fas fa-copy"></i> Copy</button></div>
+        <div class="ai-output" id="ai-output">Select an insight type and click Generate...</div>
+      </div>
+    </div>
+    <!-- REPORTS PAGE -->
+    <div class="page" id="page-reports">
+      <div class="section-header"><div><div class="section-title">Reports &amp; Export</div></div></div>
+      <div class="grid-3" style="margin-bottom:20px;">
+        <div class="card-glass" style="cursor:pointer;" title="Export JSON — Download a complete backup of all PMO data in JSON format" onclick="exportJSON()"><div style="text-align:center;padding:20px;"><i class="fas fa-file-code" style="font-size:32px;color:var(--primary);margin-bottom:12px;display:block;"></i><div style="font-weight:700;">Export JSON</div><div style="font-size:11px;color:var(--text-400);margin-top:4px;">Full data backup</div></div></div>
+        <div class="card-glass" style="cursor:pointer;" title="Export CSV — Download your projects list as a spreadsheet-ready CSV file" onclick="exportCSV()"><div style="text-align:center;padding:20px;"><i class="fas fa-file-csv" style="font-size:32px;color:var(--success);margin-bottom:12px;display:block;"></i><div style="font-weight:700;">Export CSV</div><div style="font-size:11px;color:var(--text-400);margin-top:4px;">Projects spreadsheet</div></div></div>
+        <div class="card-glass" style="cursor:pointer;" title="Print — Open the browser print dialog to print or save as PDF" onclick="window.print()"><div style="text-align:center;padding:20px;"><i class="fas fa-print" style="font-size:32px;color:var(--warning);margin-bottom:12px;display:block;"></i><div style="font-weight:700;">Print</div><div style="font-size:11px;color:var(--text-400);margin-top:4px;">Browser print dialog</div></div></div>
+      </div>
+      <div class="card-glass"><div class="section-header"><div class="section-title">Portfolio Trend</div></div><canvas id="trendChart" height="200"></canvas></div>
+    </div>
+    <!-- SETTINGS PAGE -->
+    <div class="page" id="page-settings">
+      <div class="section-header"><div><div class="section-title">Settings</div></div><button class="btn-primary-custom" title="Save Settings — Apply and persist your configuration changes" onclick="saveSettings()"><i class="fas fa-save"></i> Save</button></div>
+      <div class="grid-2">
+        <div class="card-glass">
+          <div class="section-title" style="margin-bottom:16px;">Organization</div>
+          <div class="form-group-custom"><label class="form-label-custom">Company Name</label><input type="text" class="form-control-custom" title="Company Name — Displayed in the sidebar and reports" id="s-company" placeholder="Company Name"></div>
+          <div class="form-group-custom"><label class="form-label-custom">PMO Director</label><input type="text" class="form-control-custom" title="PMO Director — Name of the PMO leader (used in reports)" id="s-director" placeholder="Director Name"></div>
+        </div>
+        <div class="card-glass">
+          <div class="section-title" style="margin-bottom:16px;">Preferences</div>
+          <div class="form-group-custom"><label class="form-label-custom">Currency</label><select class="form-control-custom" title="Currency — Sets the symbol used across all budget displays" id="s-currency"><option>USD ($)</option><option>EUR (€)</option><option>GBP (£)</option><option>CAD (C$)</option></select></div>
+          <div class="form-group-custom"><label class="form-label-custom">Working Hours/Day</label><input type="number" class="form-control-custom" title="Working Hours per Day — Used for duration calculations" id="s-hours" value="8"></div>
+        </div>
+      </div>
+      <div class="card-glass" style="margin-top:16px;">
+        <div class="section-title" style="margin-bottom:16px;">Data Management</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn-secondary-custom" title="Backup — Export all data as JSON for safekeeping or migration" onclick="exportJSON()"><i class="fas fa-download"></i> Backup</button>
+          <button class="btn-secondary-custom" title="Restore — Import data from a previously exported JSON backup file" onclick="importData()"><i class="fas fa-upload"></i> Restore</button>
+          <button class="btn-secondary-custom" title="Load Sample Data — Populate with realistic demo projects, risks, milestones & resources" onclick="loadSampleData()"><i class="fas fa-database"></i> Load Sample Data</button>
+          <button class="btn-secondary-custom" style="color:#B85C00;" title="Clear All Data — Permanently delete everything (projects, risks, actions, etc.). Cannot be undone!" onclick="confirmClearData()"><i class="fas fa-trash"></i> Clear All Data</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- end #content -->
+</div><!-- end #main -->
+<!-- PROJECT DETAIL OVERLAY -->
+<div id="project-detail">
+  <div class="detail-topbar">
+    <button class="btn-secondary-custom" title="Back — Close project detail and return to the previous page" onclick="closeProjectDetail()"><i class="fas fa-arrow-left"></i> Back</button>
+    <div id="detail-project-name" style="font-size:18px;font-weight:700;flex:1;"></div>
+    <button class="btn-secondary-custom" title="Edit Project — Open the edit form for this project" onclick="editCurrentProject()"><i class="fas fa-edit"></i> Edit</button>
+  </div>
+  <div class="detail-content" id="detail-content-area"></div>
+</div>
+<div id="toast-container"></div>
+<!-- MODALS -->
+<div class="modal-custom" id="project-modal">
+  <div class="modal-box lg">
+    <div class="modal-header-custom"><div class="modal-title-custom" id="project-modal-title">New Project</div><button class="modal-close" onclick="closeModal('project-modal')"><i class="fas fa-times"></i></button></div>
+    <div class="grid-2">
+      <div class="form-group-custom"><label class="form-label-custom">Project Name *</label><input type="text" class="form-control-custom" title="Project Name — Required. The full name of your project" id="p-name"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Program</label><input type="text" class="form-control-custom" title="Program — The program or initiative this project belongs to" id="p-program"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Business Unit</label><input type="text" class="form-control-custom" title="Business Unit — The department or business unit sponsoring this project" id="p-bu"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Sponsor</label><input type="text" class="form-control-custom" title="Sponsor — Executive sponsor responsible for project success" id="p-sponsor"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Project Manager</label><input type="text" class="form-control-custom" title="Project Manager — The PM accountable for day-to-day delivery" id="p-pm"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Status</label><select class="form-control-custom" title="Status — Current project health: On Track, At Risk, Delayed, etc." id="p-status"><option>Not Started</option><option>Planning</option><option>On Track</option><option>At Risk</option><option>Delayed</option><option>Completed</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Priority</label><select class="form-control-custom" title="Priority — Business importance: Critical, High, Medium or Low" id="p-priority"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Phase</label><select class="form-control-custom" title="Phase — Current project lifecycle phase" id="p-phase"><option>Initiation</option><option>Planning</option><option>Execution</option><option>Monitoring</option><option>Closure</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Start Date</label><input type="date" class="form-control-custom" title="Start Date — The date the project officially kicked off" id="p-start"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Target Completion</label><input type="date" class="form-control-custom" title="Target Completion — Planned or contractual end date" id="p-end"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Budget ($)</label><input type="number" class="form-control-custom" title="Budget — Total approved budget for this project (in your chosen currency)" id="p-budget" placeholder="0"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Spent ($)</label><input type="number" class="form-control-custom" title="Spent — Amount already spent or committed against the budget" id="p-spent" placeholder="0"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Progress (%)</label><input type="number" class="form-control-custom" title="Progress — Overall % complete (0–100). Used in KPIs and Gantt chart" id="p-progress" min="0" max="100"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Health</label><select class="form-control-custom" title="Health — RAG status: Green=healthy, Amber=watch, Red=critical" id="p-health"><option>Green</option><option>Amber</option><option>Red</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Risk Level</label><select class="form-control-custom" title="Risk Level — Overall risk exposure for this project" id="p-risk"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Department</label><input type="text" class="form-control-custom" title="Department — Team or department delivering the project" id="p-dept"></div>
+    </div>
+    <div class="form-group-custom"><label class="form-label-custom">Description</label><textarea class="form-control-custom" title="Description — Brief summary of project objectives and scope" id="p-desc" rows="3"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn-secondary-custom" title="Cancel — Close this form without saving" onclick="closeModal('project-modal')">Cancel</button><button title="Save Project — Create or update this project in your portfolio" class="btn-primary-custom" onclick="saveProject()"><i class="fas fa-save"></i> Save</button></div>
+  </div>
+</div>
+<div class="modal-custom" id="activity-modal">
+  <div class="modal-box">
+    <div class="modal-header-custom"><div class="modal-title-custom">Add Activity</div><button class="modal-close" onclick="closeModal('activity-modal')"><i class="fas fa-times"></i></button></div>
+    <div class="grid-2">
+      <div class="form-group-custom"><label class="form-label-custom">Name *</label><input type="text" class="form-control-custom" title="Activity Name — Required. Describe the task or work package" id="a-name"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Project</label><select class="form-control-custom" id="a-project"></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Owner</label><input type="text" class="form-control-custom" title="Owner — Person responsible for completing this activity" id="a-owner"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Department</label><input type="text" class="form-control-custom" title="Department — Team responsible for this activity" id="a-dept"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Start Date</label><input type="date" class="form-control-custom" title="Start Date — When this activity begins" id="a-start"></div>
+      <div class="form-group-custom"><label class="form-label-custom">End Date</label><input type="date" class="form-control-custom" title="End Date — When this activity is expected to finish" id="a-end"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Status</label><select class="form-control-custom" title="Status — Current state of this activity" id="a-status"><option>Not Started</option><option>In Progress</option><option>Completed</option><option>Blocked</option><option>Cancelled</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Priority</label><select class="form-control-custom" title="Priority — Urgency level for this task" id="a-priority"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Progress (%)</label><input type="number" class="form-control-custom" title="Progress — % complete for this activity (0–100)" id="a-progress" min="0" max="100"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Critical Path</label><select class="form-control-custom" title="Critical Path — Mark Yes if delays to this task delay the whole project" id="a-critical"><option value="false">No</option><option value="true">Yes</option></select></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn-secondary-custom" title="Cancel — Close without saving" onclick="closeModal('activity-modal')">Cancel</button><button title="Save Activity — Add this task to the selected project" class="btn-primary-custom" onclick="saveActivity()"><i class="fas fa-save"></i> Save</button></div>
+  </div>
+</div>
+<div class="modal-custom" id="risk-modal">
+  <div class="modal-box">
+    <div class="modal-header-custom"><div class="modal-title-custom">Add Risk</div><button class="modal-close" onclick="closeModal('risk-modal')"><i class="fas fa-times"></i></button></div>
+    <div class="grid-2">
+      <div class="form-group-custom" style="grid-column:1/-1;"><label class="form-label-custom">Risk Description *</label><input type="text" class="form-control-custom" title="Risk Description — Required. Clearly describe what could go wrong" id="r-name"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Project</label><select class="form-control-custom" id="r-project"></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Owner</label><input type="text" class="form-control-custom" title="Risk Owner — Person responsible for monitoring & mitigating this risk" id="r-owner"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Probability (1-5)</label><select class="form-control-custom" title="Probability — Likelihood of the risk occurring (1=Very Low to 5=Very High)" id="r-prob"><option value="1">1-Very Low</option><option value="2">2-Low</option><option value="3" selected>3-Medium</option><option value="4">4-High</option><option value="5">5-Very High</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Impact (1-5)</label><select class="form-control-custom" title="Impact — Consequence if the risk occurs (1=Minimal to 5=Critical)" id="r-impact"><option value="1">1-Minimal</option><option value="2">2-Minor</option><option value="3" selected>3-Moderate</option><option value="4">4-Major</option><option value="5">5-Critical</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Target Date</label><input type="date" class="form-control-custom" title="Target Date — When mitigation actions must be completed by" id="r-date"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Status</label><select class="form-control-custom" title="Status — Current risk management status" id="r-status"><option>Open</option><option>Monitoring</option><option>Mitigated</option><option>Closed</option></select></div>
+    </div>
+    <div class="form-group-custom"><label class="form-label-custom">Mitigation Plan</label><textarea class="form-control-custom" title="Mitigation Plan — Actions to reduce probability or impact of this risk" id="r-mitigation" rows="2"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn-secondary-custom" title="Cancel — Close without saving" onclick="closeModal('risk-modal')">Cancel</button><button title="Save Risk — Add this risk to the register and heat map" class="btn-primary-custom" onclick="saveRisk()"><i class="fas fa-save"></i> Save</button></div>
+  </div>
+</div>
+<div class="modal-custom" id="issue-modal">
+  <div class="modal-box">
+    <div class="modal-header-custom"><div class="modal-title-custom">Add Issue</div><button class="modal-close" onclick="closeModal('issue-modal')"><i class="fas fa-times"></i></button></div>
+    <div class="grid-2">
+      <div class="form-group-custom" style="grid-column:1/-1;"><label class="form-label-custom">Issue Description *</label><input type="text" class="form-control-custom" title="Issue Description — Required. What problem has occurred?" id="i-name"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Project</label><select class="form-control-custom" id="i-project"></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Severity</label><select class="form-control-custom" title="Severity — How critical is this issue to the project?" id="i-severity"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Owner</label><input type="text" class="form-control-custom" title="Issue Owner — Person responsible for resolving this issue" id="i-owner"></div>
+      <div class="form-group-custom"><label class="form-label-custom">ETA</label><input type="date" class="form-control-custom" title="ETA — Estimated date this issue will be resolved" id="i-eta"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Escalation</label><select class="form-control-custom" title="Escalation — If unresolved, who should this be escalated to?" id="i-escalation"><option>None</option><option>Team Lead</option><option>Manager</option><option>Director</option><option>Executive</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Status</label><select class="form-control-custom" title="Issue Status — Current resolution state" id="i-status"><option>Open</option><option>In Progress</option><option>Resolved</option><option>Closed</option></select></div>
+    </div>
+    <div class="form-group-custom"><label class="form-label-custom">Resolution Plan</label><textarea class="form-control-custom" title="Resolution Plan — Steps being taken to resolve this issue" id="i-resolution" rows="2"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn-secondary-custom" title="Cancel — Close without saving" onclick="closeModal('issue-modal')">Cancel</button><button title="Save Issue — Log this issue to the issue register" class="btn-primary-custom" onclick="saveIssue()"><i class="fas fa-save"></i> Save</button></div>
+  </div>
+</div>
+<div class="modal-custom" id="action-modal">
+  <div class="modal-box">
+    <div class="modal-header-custom"><div class="modal-title-custom">Add Action Item</div><button class="modal-close" onclick="closeModal('action-modal')"><i class="fas fa-times"></i></button></div>
+    <div class="grid-2">
+      <div class="form-group-custom" style="grid-column:1/-1;"><label class="form-label-custom">Action *</label><input type="text" class="form-control-custom" title="Action — Required. What needs to be done?" id="ac-name"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Owner</label><input type="text" class="form-control-custom" title="Owner — Who is responsible for completing this action?" id="ac-owner"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Due Date</label><input type="date" class="form-control-custom" title="Due Date — When must this action be completed?" id="ac-due"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Status</label><select class="form-control-custom" title="Status — Current completion status of this action" id="ac-status"><option>Open</option><option>In Progress</option><option>Completed</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Priority</label><select class="form-control-custom" title="Priority — How urgent is this action?" id="ac-priority"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Category</label><input type="text" class="form-control-custom" title="Category — Optional label to group actions (e.g. Technical, Vendor, PMO)" id="ac-category"></div>
+      <div class="form-group-custom" style="grid-column:1/-1;"><label class="form-label-custom">Comments</label><textarea class="form-control-custom" title="Comments — Additional notes, context or blockers for this action" id="ac-comments" rows="2"></textarea></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn-secondary-custom" title="Cancel — Close without saving" onclick="closeModal('action-modal')">Cancel</button><button title="Save Action — Create this action item and assign to owner" class="btn-primary-custom" onclick="saveAction()"><i class="fas fa-save"></i> Save</button></div>
+  </div>
+</div>
+<div class="modal-custom" id="meeting-modal">
+  <div class="modal-box">
+    <div class="modal-header-custom"><div class="modal-title-custom">Add Meeting</div><button class="modal-close" onclick="closeModal('meeting-modal')"><i class="fas fa-times"></i></button></div>
+    <div class="grid-2">
+      <div class="form-group-custom"><label class="form-label-custom">Title *</label><input type="text" class="form-control-custom" title="Meeting Title — Required. Name of the meeting or session" id="m-title"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Project</label><select class="form-control-custom" id="m-project"></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Date</label><input type="date" class="form-control-custom" title="Date — When did / will this meeting take place?" id="m-date"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Facilitator</label><input type="text" class="form-control-custom" title="Facilitator — Person who chaired or led the meeting" id="m-facilitator"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Attendees</label><input type="text" class="form-control-custom" title="Attendees — Comma-separated list of participants" id="m-attendees" placeholder="Comma separated"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Type</label><select class="form-control-custom" title="Meeting Type — Category: Status Update, SteerCo, Risk Review, etc." id="m-type"><option>Status Update</option><option>Steering Committee</option><option>Risk Review</option><option>Planning</option><option>Retrospective</option><option>Kickoff</option></select></div>
+    </div>
+    <div class="form-group-custom"><label class="form-label-custom">Notes / Decisions</label><textarea class="form-control-custom" title="Notes & Decisions — Agenda, key decisions, parking lot items & action items" id="m-notes" rows="3"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn-secondary-custom" title="Cancel — Close without saving" onclick="closeModal('meeting-modal')">Cancel</button><button title="Save Meeting — Record this meeting in the meeting log" class="btn-primary-custom" onclick="saveMeeting()"><i class="fas fa-save"></i> Save</button></div>
+  </div>
+</div>
+<div class="modal-custom" id="change-modal">
+  <div class="modal-box">
+    <div class="modal-header-custom"><div class="modal-title-custom">Change Request</div><button class="modal-close" onclick="closeModal('change-modal')"><i class="fas fa-times"></i></button></div>
+    <div class="grid-2">
+      <div class="form-group-custom"><label class="form-label-custom">Project</label><select class="form-control-custom" id="cr-project"></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Requestor</label><input type="text" class="form-control-custom" title="Requestor — Who is requesting this change?" id="cr-requestor"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Date</label><input type="date" class="form-control-custom" title="Request Date — When was this change request raised?" id="cr-date"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Impact</label><select class="form-control-custom" title="Impact — How significant is the impact of this change?" id="cr-impact"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Approval</label><select class="form-control-custom" title="Approval Status — Current approval state of this change request" id="cr-approval"><option>Pending</option><option>Approved</option><option>Rejected</option><option>Deferred</option></select></div>
+    </div>
+    <div class="form-group-custom"><label class="form-label-custom">Description *</label><textarea class="form-control-custom" title="Description — Required. Describe what change is being requested and why" id="cr-desc" rows="3"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn-secondary-custom" title="Cancel — Close without saving" onclick="closeModal('change-modal')">Cancel</button><button title="Save Change Request — Submit this change request for approval" class="btn-primary-custom" onclick="saveChange()"><i class="fas fa-save"></i> Save</button></div>
+  </div>
+</div>
+<div class="modal-custom" id="resource-modal">
+  <div class="modal-box">
+    <div class="modal-header-custom"><div class="modal-title-custom">Add Resource</div><button class="modal-close" onclick="closeModal('resource-modal')"><i class="fas fa-times"></i></button></div>
+    <div class="grid-2">
+      <div class="form-group-custom"><label class="form-label-custom">Full Name *</label><input type="text" class="form-control-custom" title="Full Name — Required. Resource's full name" id="res-name"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Role</label><input type="text" class="form-control-custom" title="Role — Job title or function (e.g. Developer, Business Analyst)" id="res-role"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Department</label><input type="text" class="form-control-custom" title="Department — Which team or department does this person belong to?" id="res-dept"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Email</label><input type="email" class="form-control-custom" title="Email — Contact email for this resource" id="res-email"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Capacity (%)</label><input type="number" class="form-control-custom" title="Capacity % — Total availability (100%=full time, 50%=half time)" id="res-capacity" value="100"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Workload (%)</label><input type="number" class="form-control-custom" title="Workload % — Current work assigned. Over 100% means overallocated" id="res-workload" value="80"></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn-secondary-custom" title="Cancel — Close without saving" onclick="closeModal('resource-modal')">Cancel</button><button title="Save Resource — Add this person to the resource directory" class="btn-primary-custom" onclick="saveResource()"><i class="fas fa-save"></i> Save</button></div>
+  </div>
+</div>
+<div class="modal-custom" id="milestone-modal">
+  <div class="modal-box">
+    <div class="modal-header-custom"><div class="modal-title-custom">Add Milestone</div><button class="modal-close" onclick="closeModal('milestone-modal')"><i class="fas fa-times"></i></button></div>
+    <div class="grid-2">
+      <div class="form-group-custom" style="grid-column:1/-1;"><label class="form-label-custom">Name *</label><input type="text" class="form-control-custom" title="Milestone Name — Required. Key deliverable or checkpoint name" id="ms-name"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Project</label><select class="form-control-custom" id="ms-project"></select></div>
+      <div class="form-group-custom"><label class="form-label-custom">Due Date</label><input type="date" class="form-control-custom" title="Due Date — Target date for this milestone to be achieved" id="ms-date"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Owner</label><input type="text" class="form-control-custom" title="Owner — Person accountable for achieving this milestone" id="ms-owner"></div>
+      <div class="form-group-custom"><label class="form-label-custom">Status</label><select class="form-control-custom" title="Status — Current milestone achievement status" id="ms-status"><option>Pending</option><option>On Track</option><option>At Risk</option><option>Completed</option><option>Missed</option></select></div>
+    </div>
+    <div class="form-group-custom"><label class="form-label-custom">Description</label><textarea class="form-control-custom" title="Description — Optional details about what this milestone represents" id="ms-desc" rows="2"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn-secondary-custom" title="Cancel — Close without saving" onclick="closeModal('milestone-modal')">Cancel</button><button title="Save Milestone — Add this milestone to the tracker" class="btn-primary-custom" onclick="saveMilestone()"><i class="fas fa-save"></i> Save</button></div>
+  </div>
+</div>
+<div class="modal-custom" id="confirm-modal">
+  <div class="modal-box" style="max-width:400px;">
+    <div class="modal-header-custom"><div class="modal-title-custom" id="confirm-title">Confirm</div><button class="modal-close" onclick="closeModal('confirm-modal')"><i class="fas fa-times"></i></button></div>
+    <p style="color:var(--text-200);margin-bottom:20px;" id="confirm-message"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;"><button class="btn-secondary-custom" title="Cancel — Go back without taking action" onclick="closeModal('confirm-modal')">Cancel</button><button title="Confirm — Proceed with this action (cannot be undone)" class="btn-primary-custom" id="confirm-ok" style="background:linear-gradient(135deg,#CC0000,#8B0000);">Confirm</button></div>
+  </div>
+</div>
+<input type="file" id="import-file" style="display:none;" accept=".json" onchange="handleImport(event)">
+<script>
+const SK='pmo_v4';
+// State — exposed on window for Firebase real-time listener
+window.state = {projects:[],activities:[],risks:[],issues:[],actions:[],meetings:[],milestones:[],changes:[],resources:[],settings:{companyName:'ExxonMobil Project Plan',director:'',currency:'USD ($)',hours:8}};
+let state = window.state;
+let currentPage='dashboard',editingId=null,currentProjectDetail=null,charts={};
+
+function save(){
+  // Save to localStorage as backup
+  try{localStorage.setItem(SK,JSON.stringify(state));}catch(e){}
+  // Save to Firebase for real-time sync
+  const ind=document.getElementById('sync-indicator');
+  if(ind){ind.style.background='#F0A500';ind.title='Saving...';}
+  if(window._fbSave){
+    window._fbSave();
+  }
+}
+function load(){
+  // Load from localStorage first (immediate, no delay)
+  try{
+    const d=localStorage.getItem(SK);
+    if(d){const p=JSON.parse(d);state={...state,...p};}
+  }catch(e){}
+  // Firebase will update via onValue listener once connected
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function fmtC(n){const sym=(state.settings.currency||'USD ($)').match(/\((.+)\)/)?.[1]||'$';if(n>=1e6)return sym+(n/1e6).toFixed(1)+'M';if(n>=1000)return sym+(n/1000).toFixed(0)+'K';return sym+(+n||0).toFixed(0);}
+function destroyCharts(keys){keys.forEach(k=>{if(charts[k]){try{charts[k].destroy();}catch(e){}delete charts[k];}});}
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');editingId=null;}
+function confirm2(title,msg,cb){document.getElementById('confirm-title').textContent=title;document.getElementById('confirm-message').textContent=msg;document.getElementById('confirm-ok').onclick=()=>{closeModal('confirm-modal');cb();};openModal('confirm-modal');}
+function showToast(msg,type='info'){const c=document.getElementById('toast-container');const icons={success:'fa-check-circle',warning:'fa-exclamation-triangle',danger:'fa-times-circle',info:'fa-info-circle'};const cols={success:'var(--success)',warning:'var(--warning)',danger:'var(--danger)',info:'var(--primary)'};const el=document.createElement('div');el.className='toast-custom toast-'+type;el.innerHTML='<i class="fas '+icons[type]+'" style="color:'+cols[type]+';font-size:14px;flex-shrink:0;"></i><span>'+msg+'</span>';c.appendChild(el);setTimeout(()=>el.remove(),3500);}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('collapsed');document.getElementById('main').classList.toggle('expanded');}
+function toggleTheme(){const h=document.documentElement,dark=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',dark?'light':'dark');document.getElementById('theme-icon').className=dark?'fas fa-sun':'fas fa-moon';document.getElementById('theme-label').textContent=dark?'Dark Mode':'Light Mode';destroyCharts(Object.keys(charts));charts={};const rf={dashboard:renderDashboard,executive:renderExecutive,resources:renderResources,reports:renderReports};if(rf[currentPage])rf[currentPage]();}
+function calcDur(s,e){return Math.max(1,Math.round((new Date(e)-new Date(s))/(86400000)));}
+function calcHealthScore(){let sc=100;const today=new Date().toISOString().split('T')[0];sc-=state.projects.filter(p=>p.status==='Delayed').length*8;sc-=state.projects.filter(p=>p.status==='At Risk').length*5;sc-=state.risks.filter(r=>r.status!=='Closed'&&(r.probability*r.impact)>=12).length*6;sc-=state.issues.filter(i=>i.severity==='Critical'&&i.status!=='Closed').length*10;sc-=state.actions.filter(a=>a.due<today&&a.status!=='Completed').length*3;return Math.max(0,Math.min(100,sc));}
+function updateOverdueBadge(){const t=new Date().toISOString().split('T')[0],c=state.actions.filter(a=>a.due<t&&a.status!=='Completed').length;const b=document.getElementById('overdue-badge');if(b){b.textContent=c;b.style.display=c>0?'':'none';}const dot=document.getElementById('notif-dot');if(dot)dot.style.display=c>0?'':'none';}
+function navigate(page){
+  window.currentPage=page;  // expose for Firebase listener
+  currentPage=page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+page);if(pg)pg.classList.add('active');
+  const titles={dashboard:'Dashboard',executive:'Executive View',projects:'Projects',timeline:'Timeline',milestones:'Milestones',activities:'Activities',actions:'Action Items',meetings:'Meetings',risks:'Risks',issues:'Issues',changes:'Change Requests',dependencies:'Dependencies',resources:'Resources',budget:'Budget',ai:'AI Insights',reports:'Reports',settings:'Settings'};
+  document.getElementById('page-title').textContent=titles[page]||page;
+  const renderers={dashboard:renderDashboard,executive:renderExecutive,projects:renderProjects,timeline:renderGantt,milestones:renderMilestonesPage,activities:renderActivities,actions:renderActions,meetings:renderMeetings,risks:renderRisks,issues:renderIssues,changes:renderChanges,dependencies:renderDependencies,resources:renderResources,budget:renderBudget,ai:renderAIPage,reports:renderReports,settings:renderSettings};
+  if(renderers[page])renderers[page]();
+  updateOverdueBadge();
+}
+function globalSearch(v){if(!v||v.length<2)return;const lv=v.toLowerCase();let c=0;state.projects.forEach(p=>{if(p.name.toLowerCase().includes(lv)||(p.pm||'').toLowerCase().includes(lv))c++;});state.activities.forEach(a=>{if(a.name.toLowerCase().includes(lv))c++;});if(c>0)showToast('Found '+c+' result(s) for "'+v+'"','info');}
+function showNotifications(){const a=generateAlerts();if(!a.length){showToast('No active alerts','success');return;}showToast(a.length+' alert(s) — check Dashboard','warning');}
+function generateAlerts(){const al=[];const today=new Date().toISOString().split('T')[0];const in7=new Date(Date.now()+7*86400000).toISOString().split('T')[0];state.projects.forEach(p=>{if(p.status==='Delayed')al.push({type:'danger',title:p.name+' is Delayed',message:'Project past target date'});if(p.status==='At Risk')al.push({type:'warning',title:p.name+' At Risk',message:'Requires attention'});if(+p.budget>0&&+p.spent>+p.budget)al.push({type:'danger',title:'Budget Exceeded: '+p.name,message:'Spent '+fmtC(p.spent)+' vs '+fmtC(p.budget)});if(p.end&&p.end<=in7&&p.status!=='Completed')al.push({type:'warning',title:'Deadline Soon: '+p.name,message:'Due '+p.end});});state.risks.filter(r=>r.status!=='Closed'&&(r.probability*r.impact)>=15).forEach(r=>al.push({type:'danger',title:'Critical Risk: '+r.name,message:'Score '+(r.probability*r.impact)+'/25'}));state.actions.filter(a=>a.due<today&&a.status!=='Completed').slice(0,3).forEach(a=>al.push({type:'warning',title:'Overdue: '+a.name,message:'Due '+a.due}));return al;}
+// ── DASHBOARD ──
+function renderDashboard(){
+  const now=new Date();document.getElementById('dashboard-date').textContent=now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  renderKPIs();renderDashboardCharts();renderAlerts2();renderUpcomingMilestones();renderPortfolioTable();
+}
+function renderKPIs(){
+  const ps=state.projects,total=ps.length,completed=ps.filter(p=>p.status==='Completed').length,ontrack=ps.filter(p=>p.status==='On Track').length,atrisk=ps.filter(p=>p.status==='At Risk').length,delayed=ps.filter(p=>p.status==='Delayed').length,ns=ps.filter(p=>p.status==='Not Started').length;
+  const avgP=total?Math.round(ps.reduce((s,p)=>s+(+p.progress||0),0)/total):0;
+  const openR=state.risks.filter(r=>r.status!=='Closed'&&r.status!=='Mitigated').length,openI=state.issues.filter(i=>i.status!=='Closed'&&i.status!=='Resolved').length;
+  const tb=ps.reduce((s,p)=>s+(+p.budget||0),0),ts=ps.reduce((s,p)=>s+(+p.spent||0),0);
+  const h=calcHealthScore();const today=new Date().toISOString().split('T')[0];const ov=state.actions.filter(a=>a.due<today&&a.status!=='Completed').length;
+  const kpis=[
+    {label:'Total Projects',value:total,icon:'fa-folder',color:'var(--primary)',bg:'rgba(59,130,246,0.15)',sub:ns+' not started'},
+    {label:'On Track',value:ontrack,icon:'fa-check-circle',color:'var(--success)',bg:'rgba(16,185,129,0.15)',sub:completed+' completed'},
+    {label:'At Risk / Delayed',value:atrisk+delayed,icon:'fa-exclamation-triangle',color:'var(--warning)',bg:'rgba(245,158,11,0.15)',sub:atrisk+' at risk · '+delayed+' delayed'},
+    {label:'Avg Completion',value:avgP+'%',icon:'fa-chart-bar',color:'var(--accent)',bg:'rgba(6,182,212,0.15)',sub:'Portfolio progress'},
+    {label:'Open Risks',value:openR,icon:'fa-shield-alt',color:'#B85C00',bg:'rgba(184,92,0,0.15)',sub:state.risks.length+' total'},
+    {label:'Open Issues',value:openI,icon:'fa-bug',color:'var(--purple)',bg:'rgba(139,92,246,0.15)',sub:state.issues.length+' total'},
+    {label:'Budget Used',value:tb?Math.round(ts/tb*100)+'%':'—',icon:'fa-dollar-sign',color:'var(--orange)',bg:'rgba(249,115,22,0.15)',sub:fmtC(ts)+' of '+fmtC(tb)},
+    {label:'Health Score',value:h+'/100',icon:'fa-heartbeat',color:h>70?'var(--success)':h>40?'var(--warning)':'#B85C00',bg:'rgba(16,185,129,0.1)',sub:ov+' overdue actions'}
+  ];
+  document.getElementById('kpi-grid').innerHTML=kpis.map(k=>'<div class="kpi-card" style="--accent-color:'+k.color+'"><div class="kpi-label">'+k.label+'</div><div class="kpi-value" style="color:'+k.color+'">'+k.value+'</div><div class="kpi-sub">'+k.sub+'</div><div class="kpi-icon" style="background:'+k.bg+';color:'+k.color+'"><i class="fas '+k.icon+'"></i></div></div>').join('');
+}
+function renderDashboardCharts(){
+  destroyCharts(['health','status']);
+  const ps=state.projects,dark=document.documentElement.getAttribute('data-theme')!=='light';
+  const tc=dark?'#94a3b8':'#64748b',gc=dark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.06)';
+  const ch=document.getElementById('healthChart'),cs=document.getElementById('statusChart');if(!ch||!cs)return;
+  const progColors=ps.map(p=>(+p.progress||0)>=70?'#10b981':(+p.progress||0)>=40?'#f59e0b':'#B85C00');
+  charts.health=new Chart(ch,{type:'bar',data:{labels:ps.map(p=>(p.name||'').slice(0,18)),datasets:[{label:'Progress %',data:ps.map(p=>+p.progress||0),backgroundColor:progColors,borderRadius:3,barThickness:14}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.parsed.x+'%'}}},scales:{x:{ticks:{color:tc,font:{size:9}},grid:{color:gc},max:100,min:0},y:{ticks:{color:tc,font:{size:9}},grid:{color:gc}}}}});
+  const sl=['On Track','At Risk','Delayed','Completed','Not Started','Planning'],sc=sl.map(s=>ps.filter(p=>p.status===s).length);
+  charts.status=new Chart(cs,{type:'doughnut',data:{labels:sl,datasets:[{data:sc,backgroundColor:['#10b981','#f59e0b','#B85C00','#3b82f6','#64748b','#8b5cf6'],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{color:tc,font:{size:10},padding:8,boxWidth:10}}}}});
+}
+function renderAlerts2(){
+  const al=generateAlerts();document.getElementById('alert-count').textContent=al.length+' alert'+(al.length!==1?'s':'');
+  const el=document.getElementById('alerts-list');
+  if(!al.length){el.innerHTML='<div style="text-align:center;padding:20px;color:var(--success);"><i class="fas fa-check-circle" style="font-size:24px;margin-bottom:8px;display:block;"></i>No active alerts</div>';return;}
+  const ic={danger:'fa-times-circle',warning:'fa-exclamation-triangle',info:'fa-info-circle'},co={danger:'var(--danger)',warning:'var(--warning)',info:'var(--primary)'};
+  el.innerHTML=al.slice(0,7).map(a=>'<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);"><i class="fas '+(ic[a.type]||ic.warning)+'" style="color:'+(co[a.type]||co.warning)+';margin-top:2px;font-size:13px;flex-shrink:0;"></i><div><div style="font-size:12px;font-weight:600;">'+a.title+'</div><div style="font-size:11px;color:var(--text-400);">'+a.message+'</div></div></div>').join('');
+}
+function renderUpcomingMilestones(){
+  const t=new Date().toISOString().split('T')[0],ms=[...state.milestones].filter(m=>m.date>=t&&m.status!=='Completed').sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6);
+  const el=document.getElementById('milestones-dash'),sc={'On Track':'status-on-track','At Risk':'status-at-risk','Pending':'status-not-started','Completed':'status-completed','Missed':'status-delayed'};
+  if(!ms.length){el.innerHTML='<div style="text-align:center;padding:20px;color:var(--text-400);opacity:0.5;"><i class="fas fa-flag" style="font-size:24px;display:block;margin-bottom:8px;"></i>No upcoming milestones</div>';return;}
+  el.innerHTML=ms.map(m=>'<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="width:8px;height:8px;border-radius:50%;background:var(--warning);flex-shrink:0;"></div><div style="flex:1;"><div style="font-size:12px;font-weight:600;">'+m.name+'</div><div style="font-size:10px;color:var(--text-400);">'+(m.projectName||'')+(m.projectName?' · ':'')+m.date+'</div></div><span class="badge-status '+(sc[m.status]||'status-not-started')+'">'+m.status+'</span></div>').join('');
+}
+function renderPortfolioTable(){
+  const tbody=document.getElementById('portfolio-tbody');
+  if(!state.projects.length){tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-400);">No projects yet. <a href="#" onclick="openNewProject()" style="color:var(--primary);">Add first project</a></td></tr>';return;}
+  const sc={'On Track':'status-on-track','At Risk':'status-at-risk','Delayed':'status-delayed','Not Started':'status-not-started','Completed':'status-completed','Planning':'status-planning'};
+  const pc={'Critical':'priority-critical','High':'priority-high','Medium':'priority-medium','Low':'priority-low'};
+  const hc={'Green':'#10b981','Amber':'#f59e0b','Red':'#B85C00'};
+  tbody.innerHTML=state.projects.map(p=>'<tr onclick="openProjectDetail(\''+p.id+'\')" style="cursor:pointer;"><td style="font-weight:600;">'+p.name+'</td><td>'+(p.pm||'—')+'</td><td><span class="badge-status '+(sc[p.status]||'status-not-started')+'">'+(p.status||'Not Started')+'</span></td><td style="min-width:120px;"><div style="display:flex;align-items:center;gap:6px;"><div class="progress-bar-custom" style="flex:1;"><div class="progress-fill" style="width:'+(p.progress||0)+'%;background:'+((+p.progress||0)>=70?'var(--success)':(+p.progress||0)>=40?'var(--warning)':'var(--danger)')+'"></div></div><span style="font-size:11px;font-weight:600;">'+(p.progress||0)+'%</span></div></td><td><span style="font-size:12px;font-weight:700;color:'+(hc[p.health]||'#f59e0b')+'">'+(p.health||'—')+'</span></td><td>'+(p.end||'—')+'</td><td>'+fmtC(p.budget||0)+'</td><td><span class="badge-status '+(pc[p.priority]||'priority-low')+'">'+(p.priority||'—')+'</span></td></tr>').join('');
+}
+// ── EXECUTIVE ──
+function renderExecutive(){
+  destroyCharts(['completion','budgetChart','riskChart','taskChart','utilChart']);
+  renderExecKPIs();
+  renderExecProjectList();
+  const ps=state.projects;
+  const dark=document.documentElement.getAttribute('data-theme')!=='light';
+  const tc=dark?'#94a3b8':'#64748b',gc=dark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.06)';
+
+  function makeChart(id,config){
+    const el=document.getElementById(id);
+    if(!el)return;
+    const ctx=el.getContext('2d');
+    return new Chart(ctx,config);
+  }
+
+  const baseOpts={responsive:true,maintainAspectRatio:false,animation:{duration:500},plugins:{legend:{display:false}}};
+  const axOpts={scales:{x:{ticks:{color:tc,font:{size:9}},grid:{color:gc}},y:{ticks:{color:tc,font:{size:9}},grid:{color:gc}}}};
+
+  // Progress per project — horizontal bar
+  const progColors=ps.map(p=>(+p.progress||0)>=70?'#10b981':(+p.progress||0)>=40?'#f59e0b':'#B85C00');
+  charts.completion=makeChart('completionChart',{
+    type:'bar',
+    data:{labels:ps.map(p=>(p.name||'').slice(0,18)),datasets:[{data:ps.map(p=>+p.progress||0),backgroundColor:progColors,borderRadius:3,barThickness:14}]},
+    options:{...baseOpts,...axOpts,indexAxis:'y',scales:{x:{...axOpts.scales.x,max:100,min:0,ticks:{...axOpts.scales.x.ticks,callback:v=>v+'%'}},y:{...axOpts.scales.y}},plugins:{...baseOpts.plugins,tooltip:{callbacks:{label:c=>' '+c.parsed.x+'%'}}}}
+  });
+
+  // Budget vs Spent
+  charts.budgetChart=makeChart('budgetChart',{
+    type:'bar',
+    data:{labels:ps.map(p=>(p.name||'').slice(0,12)),datasets:[
+      {label:'Budget',data:ps.map(p=>+p.budget||0),backgroundColor:'rgba(59,130,246,0.6)',borderRadius:3,barThickness:10},
+      {label:'Spent',data:ps.map(p=>+p.spent||0),backgroundColor:'rgba(184,92,0,0.6)',borderRadius:3,barThickness:10}
+    ]},
+    options:{...baseOpts,...axOpts,plugins:{legend:{display:true,position:'top',labels:{color:tc,font:{size:9},padding:6,boxWidth:10}}}}
+  });
+
+  // Risk breakdown
+  const rl={Critical:0,High:0,Medium:0,Low:0};
+  state.risks.filter(r=>r.status!=='Closed').forEach(r=>{const s=r.probability*r.impact;if(s>=20)rl.Critical++;else if(s>=12)rl.High++;else if(s>=6)rl.Medium++;else rl.Low++;});
+  charts.riskChart=makeChart('riskChart',{
+    type:'doughnut',
+    data:{labels:Object.keys(rl),datasets:[{data:Object.values(rl),backgroundColor:['#B85C00','#f59e0b','#3b82f6','#10b981'],borderWidth:0,hoverOffset:4}]},
+    options:{...baseOpts,plugins:{legend:{display:true,position:'bottom',labels:{color:tc,font:{size:9},padding:6,boxWidth:10}}}}
+  });
+
+  // Task status
+  const ts={};state.activities.forEach(a=>{ts[a.status]=(ts[a.status]||0)+1;});
+  const tLabels=Object.keys(ts).length?Object.keys(ts):['No tasks'];
+  const tData=Object.values(ts).length?Object.values(ts):[1];
+  charts.taskChart=makeChart('taskChart',{
+    type:'pie',
+    data:{labels:tLabels,datasets:[{data:tData,backgroundColor:['#10b981','#3b82f6','#f59e0b','#B85C00','#8b5cf6'],borderWidth:0,hoverOffset:4}]},
+    options:{...baseOpts,plugins:{legend:{display:true,position:'bottom',labels:{color:tc,font:{size:9},padding:6,boxWidth:10}}}}
+  });
+
+  // Resource utilization
+  const res=state.resources.slice(0,8);
+  charts.utilChart=makeChart('utilChart',{
+    type:'bar',
+    data:{labels:res.length?res.map(r=>(r.name||'').split(' ')[0]):['No data'],datasets:[{data:res.length?res.map(r=>r.workload||r.capacity||100):[0],backgroundColor:res.length?res.map(r=>(r.workload||100)>100?'#B85C00':(r.workload||100)>80?'#f59e0b':'#10b981'):['#64748b'],borderRadius:3,barThickness:16}]},
+    options:{...baseOpts,indexAxis:'y',scales:{x:{ticks:{color:tc,font:{size:9},callback:v=>v+'%'},grid:{color:gc},max:150},y:{ticks:{color:tc,font:{size:9}},grid:{color:gc}}}}
+  });
+}
+
+function renderExecKPIs(){
+  const ps=state.projects,today=new Date().toISOString().split('T')[0];
+  const total=ps.length,completed=ps.filter(p=>p.status==='Completed').length,ontrack=ps.filter(p=>p.status==='On Track').length;
+  const atrisk=ps.filter(p=>p.status==='At Risk').length,delayed=ps.filter(p=>p.status==='Delayed').length;
+  const avgP=total?Math.round(ps.reduce((s,p)=>s+(+p.progress||0),0)/total):0;
+  const tb=ps.reduce((s,p)=>s+(+p.budget||0),0),ts=ps.reduce((s,p)=>s+(+p.spent||0),0),bp=tb?Math.round(ts/tb*100):0;
+  const h=calcHealthScore(),ov=state.actions.filter(a=>a.due<today&&a.status!=='Completed').length;
+  const or=state.risks.filter(r=>r.status!=='Closed'&&r.probability*r.impact>=12).length;
+  const kpis=[
+    {l:'Projects',v:total,s:completed+' done',c:'var(--primary)'},
+    {l:'On Track',v:ontrack,s:atrisk+' at risk',c:'var(--success)'},
+    {l:'Delayed',v:delayed,s:'need recovery',c:delayed?'var(--danger)':'var(--success)'},
+    {l:'Avg Progress',v:avgP+'%',s:'portfolio avg',c:'var(--accent)'},
+    {l:'Budget Burn',v:bp+'%',s:fmtC(ts)+' spent',c:bp>90?'var(--danger)':bp>70?'var(--warning)':'var(--success)'},
+    {l:'Health Score',v:h,s:or+' crit risks · '+ov+' overdue',c:h>=80?'var(--success)':h>=60?'var(--warning)':'var(--danger)'},
+  ];
+  const strip=document.getElementById('exec-kpi-strip');if(!strip)return;
+  strip.innerHTML=kpis.map(k=>`<div style="background:var(--bg-700);border:1px solid var(--border);border-radius:10px;padding:10px 12px;border-top:2px solid ${k.c};"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--text-400);margin-bottom:4px;">${k.l}</div><div style="font-size:22px;font-weight:800;color:${k.c};line-height:1;">${k.v}</div><div style="font-size:10px;color:var(--text-400);margin-top:3px;">${k.s}</div></div>`).join('');
+}
+
+function renderExecProjectList(){
+  const el=document.getElementById('exec-project-list');if(!el)return;
+  const sc={'On Track':'#10b981','At Risk':'#f59e0b','Delayed':'#B85C00','Completed':'#3b82f6','Not Started':'#64748b','Planning':'#8b5cf6'};
+  if(!state.projects.length){el.innerHTML='<div style="text-align:center;padding:20px;color:var(--text-400);font-size:12px;">No projects yet</div>';return;}
+  el.innerHTML=state.projects.map(p=>{
+    const col=sc[p.status]||'#64748b';
+    const pct=Math.min(100,Math.max(0,+p.progress||0));
+    return `<div onclick="openProjectDetail('${p.id}')" style="padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <div style="display:flex;align-items:center;gap:6px;min-width:0;flex:1;">
+          <div style="width:8px;height:8px;border-radius:50%;background:${col};flex-shrink:0;"></div>
+          <span style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;">${p.name}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <span style="font-size:11px;font-weight:700;color:${col};">${pct}%</span>
+          <span style="font-size:10px;padding:1px 6px;border-radius:10px;background:${col}22;color:${col};font-weight:600;">${p.status}</span>
+        </div>
+      </div>
+      <div style="height:5px;background:var(--bg-500);border-radius:3px;overflow:hidden;">
+        <div style="height:100%;width:${pct}%;background:${col};border-radius:3px;transition:width 0.4s ease;"></div>
+      </div>
+      <div style="font-size:10px;color:var(--text-400);margin-top:3px;">${p.pm||'No PM'} · ${p.phase||'—'} · ${p.end?'Due '+p.end:'No deadline'}</div>
+    </div>`;
+  }).join('');
+}
+
+function copyExecSummary(){const t=document.getElementById('exec-summary').textContent;navigator.clipboard.writeText(t).then(()=>showToast('Copied','success')).catch(()=>showToast('Copy failed','warning'));}
+
+function generateExecReport(){
+  const ps=state.projects,today=new Date().toISOString().split('T')[0];
+  const del=ps.filter(p=>p.status==='Delayed'),ar=ps.filter(p=>p.status==='At Risk');
+  const ov=state.actions.filter(a=>a.due<today&&a.status!=='Completed');
+  const or=state.risks.filter(r=>r.status!=='Closed');
+  const tb=ps.reduce((s,p)=>s+(+p.budget||0),0),ts=ps.reduce((s,p)=>s+(+p.spent||0),0);
+  const h=calcHealthScore();
+  const r='EXECUTIVE PORTFOLIO REPORT\nGenerated: '+new Date().toLocaleString()+'\nHealth: '+h+'/100 ('+(h>=80?'HEALTHY':h>=60?'NEEDS ATTENTION':'CRITICAL')+')\n\n'+'━'.repeat(40)+'\nSUMMARY\n'+'━'.repeat(40)+'\nTotal: '+ps.length+' | On Track: '+ps.filter(p=>p.status==='On Track').length+' | Completed: '+ps.filter(p=>p.status==='Completed').length+'\nDelayed: '+del.length+' | At Risk: '+ar.length+' | Avg Progress: '+(ps.length?Math.round(ps.reduce((s,p)=>s+(+p.progress||0),0)/ps.length):0)+'%\n\nBudget: '+fmtC(tb)+' | Spent: '+fmtC(ts)+' ('+(tb?Math.round(ts/tb*100):0)+'%)\nRisks: '+or.length+' open | Issues: '+state.issues.filter(i=>i.status!=='Closed').length+' open | Overdue: '+ov.length+'\n\n'+'━'.repeat(40)+'\nPROJECTS\n'+'━'.repeat(40)+'\n'+ps.map(p=>'▸ '+p.name+' ['+p.status+'] '+(p.progress||0)+'%\n  PM: '+(p.pm||'N/A')+' | Due: '+(p.end||'N/A')+' | '+fmtC(p.budget||0)).join('\n')+'\n\n'+'━'.repeat(40)+'\nCRITICAL RISKS\n'+'━'.repeat(40)+'\n'+or.filter(r=>r.probability*r.impact>=12).map(r=>'▸ ['+r.probability*r.impact+'/25] '+r.name+'\n  Owner: '+(r.owner||'N/A')+' | '+r.status+'\n  Plan: '+(r.mitigation||'NOT DEFINED')).join('\n\n')+'\n\n'+'━'.repeat(40)+'\nRECOMMENDATIONS\n'+'━'.repeat(40)+'\n'+(del.length?'• '+del.length+' delayed project(s) need recovery plans.\n':'• All projects on schedule.\n')+(ar.length?'• '+ar.length+' at-risk project(s) need monitoring.\n':'')+(ov.length?'• '+ov.length+' overdue action(s) need immediate follow-up.\n':'')+'\nOverall: '+(h>=80?'🟢 HEALTHY':h>=60?'🟡 NEEDS ATTENTION':'🔴 CRITICAL');
+  document.getElementById('exec-summary').textContent=r;showToast('Executive report generated','success');
+}
+
+// ── PROJECTS ──
+function renderProjects(){
+  const fp=getFilteredProjects();document.getElementById('projects-count').textContent=fp.length+' of '+state.projects.length+' projects';renderProjectsGrid(fp);
+  const sp=document.getElementById('gantt-project');if(sp)sp.innerHTML='<option value="">All Projects</option>'+state.projects.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('');
+}
+function getFilteredProjects(){
+  const st=document.getElementById('filter-status')?.value||'',pr=document.getElementById('filter-priority')?.value||'',ph=document.getElementById('filter-phase')?.value||'',sr=(document.getElementById('filter-search')?.value||'').toLowerCase();
+  return state.projects.filter(p=>{if(st&&p.status!==st)return false;if(pr&&p.priority!==pr)return false;if(ph&&p.phase!==ph)return false;if(sr&&!p.name.toLowerCase().includes(sr)&&!(p.pm||'').toLowerCase().includes(sr))return false;return true;});
+}
+function filterProjects(){renderProjects();}
+function renderProjectsGrid(ps){
+  const g=document.getElementById('projects-grid');
+  if(!ps.length){g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-400);"><i class="fas fa-folder-open" style="font-size:40px;opacity:0.3;display:block;margin-bottom:12px;"></i><div style="font-size:16px;margin-bottom:16px;">No projects found</div><button class="btn-primary-custom" onclick="openNewProject()" style="margin:0 auto;"><i class="fas fa-plus"></i> Create First Project</button></div>';return;}
+  const sc={'On Track':'status-on-track','At Risk':'status-at-risk','Delayed':'status-delayed','Not Started':'status-not-started','Completed':'status-completed','Planning':'status-planning'};
+  const pc={'Critical':'priority-critical','High':'priority-high','Medium':'priority-medium','Low':'priority-low'};
+  const hc={'Green':'var(--success)','Amber':'var(--warning)','Red':'var(--danger)'};
+  g.innerHTML=ps.map(p=>'<div class="project-card" onclick="openProjectDetail(\''+p.id+'\')"><div class="project-card-header"><div><div class="project-name">'+p.name+'</div><div class="project-pm">'+(p.pm||'No PM assigned')+'</div></div><div style="display:flex;gap:6px;align-items:center;"><div style="width:10px;height:10px;border-radius:50%;background:'+(hc[p.health]||'var(--warning)')+'"></div><span class="badge-status '+(sc[p.status]||'status-not-started')+'">'+(p.status||'Not Started')+'</span></div></div><div class="project-meta">'+(p.program?'<span class="meta-tag">'+p.program+'</span>':'')+(p.bu?'<span class="meta-tag">'+p.bu+'</span>':'')+(p.phase?'<span class="meta-tag">'+p.phase+'</span>':'')+'<span class="badge-status '+(pc[p.priority]||'priority-low')+'">'+(p.priority||'Low')+'</span></div><div class="project-progress-label"><span>Progress</span><span style="font-weight:700;">'+(p.progress||0)+'%</span></div><div class="progress-bar-custom"><div class="progress-fill" style="width:'+(p.progress||0)+'%;background:'+((+p.progress||0)>=70?'var(--success)':(+p.progress||0)>=40?'var(--warning)':'var(--danger)')+'"></div></div><div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--text-400);"><span><i class="fas fa-calendar"></i> '+(p.end||'No deadline')+'</span><span>'+fmtC(p.budget||0)+'</span></div><div class="project-card-actions"><button class="btn-xs primary" title="Open — View full project details: activities, risks, budget &amp; milestones" onclick="openProjectDetail(\''+p.id+'\');event.stopPropagation()"><i class="fas fa-eye"></i> Open</button><button class="btn-xs" title="Edit — Modify project status, budget, progress &amp; details" onclick="openEditProject(\''+p.id+'\');event.stopPropagation()"><i class="fas fa-edit"></i> Edit</button><button class="btn-xs danger" title="Delete — Permanently remove this project and all linked data" onclick="deleteProject(\''+p.id+'\');event.stopPropagation()"><i class="fas fa-trash"></i></button></div></div>').join('');
+}
+// ── PROJECT DETAIL ──
+function openProjectDetail(id){const p=state.projects.find(x=>x.id===id);if(!p)return;currentProjectDetail=id;document.getElementById('detail-project-name').textContent=p.name;document.getElementById('project-detail').classList.add('show');renderProjectDetailContent(p);}
+function closeProjectDetail(){document.getElementById('project-detail').classList.remove('show');currentProjectDetail=null;}
+function editCurrentProject(){if(currentProjectDetail)openEditProject(currentProjectDetail);}
+function switchDetailTab(i,el){document.querySelectorAll('#detail-tabs .custom-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.detail-panel').forEach(p=>p.style.display='none');el.classList.add('active');const pn=document.getElementById('dtab-'+i);if(pn)pn.style.display='block';}
+function renderProjectDetailContent(p){
+  const pa=state.activities.filter(a=>a.projectId===p.id),pr=state.risks.filter(r=>r.projectId===p.id),pi=state.issues.filter(i=>i.projectId===p.id),pac=state.actions.filter(a=>a.projectId===p.id),pm=state.meetings.filter(m=>m.projectId===p.id),pms=state.milestones.filter(m=>m.projectId===p.id),pch=state.changes.filter(c=>c.projectId===p.id);
+  const bp=+p.budget?Math.round((+p.spent||0)/(+p.budget)*100):0;
+  const sc={'On Track':'status-on-track','At Risk':'status-at-risk','Delayed':'status-delayed','Not Started':'status-not-started','Completed':'status-completed','Planning':'status-planning','In Progress':'status-on-track','Blocked':'status-delayed'};
+  const hc={'Green':'var(--success)','Amber':'var(--warning)','Red':'var(--danger)'};
+  const tabs=['Overview','Activities','Milestones','Risks','Issues','Actions','Budget','Meetings','Changes'];
+  let html='<div class="custom-tabs" style="margin-bottom:20px;" id="detail-tabs">'+tabs.map((t,i)=>'<div class="custom-tab '+(i===0?'active':'')+'" onclick="switchDetailTab('+i+',this)">'+t+'</div>').join('')+'</div>';
+  // Overview
+  html+='<div class="detail-panel" id="dtab-0"><div class="grid-4" style="margin-bottom:20px;"><div class="kpi-card" style="--accent-color:var(--primary)"><div class="kpi-label">Progress</div><div class="kpi-value">'+(p.progress||0)+'%</div></div><div class="kpi-card" style="--accent-color:'+(hc[p.health]||'var(--warning)')+'"><div class="kpi-label">Health</div><div class="kpi-value" style="font-size:18px;color:'+(hc[p.health]||'var(--warning)')+';">'+(p.health||'—')+'</div></div><div class="kpi-card" style="--accent-color:var(--orange)"><div class="kpi-label">Budget</div><div class="kpi-value" style="font-size:18px;">'+fmtC(p.budget||0)+'</div><div class="kpi-sub">'+bp+'% used</div></div><div class="kpi-card" style="--accent-color:var(--accent)"><div class="kpi-label">Activities</div><div class="kpi-value">'+pa.length+'</div><div class="kpi-sub">'+pa.filter(a=>a.status==='Completed').length+' done</div></div></div>';
+  html+='<div class="grid-2"><div class="card-glass"><div class="section-title" style="margin-bottom:14px;">Project Details</div><table style="width:100%;">'+[['Program',p.program],['Business Unit',p.bu],['Sponsor',p.sponsor],['Project Manager',p.pm],['Department',p.dept],['Priority',p.priority],['Phase',p.phase],['Start',p.start],['Target End',p.end],['Risk Level',p.riskLevel]].map(([k,v])=>'<tr><td style="padding:6px 0;font-size:11px;color:var(--text-400);font-weight:600;text-transform:uppercase;width:130px;">'+k+'</td><td style="padding:6px 0;font-size:13px;">'+(v||'—')+'</td></tr>').join('')+'</table></div><div class="card-glass"><div class="section-title" style="margin-bottom:12px;">Description</div><p style="color:var(--text-200);font-size:13px;line-height:1.7;">'+(p.desc||'No description.')+'</p><div class="divider"></div><div class="section-title" style="margin-bottom:10px;">Budget</div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-400);margin-bottom:4px;"><span>'+fmtC(p.spent||0)+' spent</span><span>'+fmtC(p.budget||0)+' budget</span></div><div class="budget-bar"><div class="budget-fill '+(bp>100?'over':'')+'" style="width:'+Math.min(bp,100)+'%"></div></div><div style="font-size:12px;color:'+(bp>100?'#B85C00':'var(--text-400)')+';margin-top:4px;">'+bp+'% consumed'+(bp>100?' — OVER BUDGET':'')+'</div></div></div></div>';
+  // Activities tab
+  html+='<div class="detail-panel" id="dtab-1" style="display:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;"><div class="section-title">Activities ('+pa.length+')</div><button class="btn-primary-custom" onclick="openNewActivity(\''+p.id+'\')"><i class="fas fa-plus"></i> Add</button></div>';
+  html+=pa.length?'<div style="overflow-x:auto;"><table class="table-custom"><thead><tr><th>Activity</th><th>Owner</th><th>Start</th><th>End</th><th>Status</th><th>Progress</th><th>Critical</th><th></th></tr></thead><tbody>'+pa.map(a=>'<tr><td style="font-weight:600;">'+a.name+'</td><td>'+(a.owner||'—')+'</td><td>'+(a.start||'—')+'</td><td>'+(a.end||'—')+'</td><td><span class="badge-status '+(sc[a.status]||'status-not-started')+'">'+a.status+'</span></td><td><div style="display:flex;align-items:center;gap:6px;"><div class="progress-bar-custom" style="width:70px;"><div class="progress-fill" style="width:'+(a.progress||0)+'%;background:var(--primary)"></div></div><span style="font-size:11px;">'+(a.progress||0)+'%</span></div></td><td>'+(a.critical==='true'||a.critical===true?'<span style="color:#B85C00;font-weight:700;font-size:11px;">YES</span>':'—')+'</td><td><button class="btn-xs danger" onclick="deleteActivity(\''+a.id+'\');openProjectDetail(\''+p.id+'\')"><i class="fas fa-trash"></i></button></td></tr>').join('')+'</tbody></table></div>':'<div style="text-align:center;padding:30px;color:var(--text-400);">No activities.</div>';
+  html+='</div>';
+  // Milestones tab
+  html+='<div class="detail-panel" id="dtab-2" style="display:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;"><div class="section-title">Milestones ('+pms.length+')</div><button class="btn-primary-custom" onclick="openNewMilestone(\''+p.id+'\')"><i class="fas fa-plus"></i> Add</button></div>';
+  html+=pms.length?pms.map(m=>'<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-800);border-radius:8px;margin-bottom:8px;border:1px solid var(--border);"><div style="width:12px;height:12px;background:'+(m.status==='Completed'?'var(--success)':m.status==='At Risk'?'var(--warning)':'var(--primary)')+';border-radius:50%;"></div><div style="flex:1;"><div style="font-weight:600;">'+m.name+'</div><div style="font-size:11px;color:var(--text-400);">'+(m.owner||'')+(m.owner?' · ':'')+(m.date||'')+'</div></div><span class="badge-status '+(sc[m.status]||'status-not-started')+'">'+m.status+'</span><button class="btn-xs danger" onclick="deleteMilestone(\''+m.id+'\');openProjectDetail(\''+p.id+'\')"><i class="fas fa-trash"></i></button></div>').join(''):'<div style="text-align:center;padding:30px;color:var(--text-400);">No milestones.</div>';
+  html+='</div>';
+  // Risks tab
+  html+='<div class="detail-panel" id="dtab-3" style="display:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;"><div class="section-title">Risks ('+pr.length+')</div><button class="btn-primary-custom" onclick="openNewRisk(\''+p.id+'\')"><i class="fas fa-plus"></i> Add</button></div>';
+  html+=pr.length?pr.map(r=>'<div style="padding:12px;background:var(--bg-800);border-radius:8px;margin-bottom:8px;border-left:3px solid '+(r.probability*r.impact>=15?'var(--danger)':r.probability*r.impact>=9?'var(--warning)':'var(--success)')+'"><div style="display:flex;justify-content:space-between;"><div style="font-weight:600;">'+r.name+'</div><span style="background:rgba(239,68,68,0.15);color:#B85C00;padding:2px 8px;border-radius:4px;font-size:11px;">'+(r.probability*r.impact)+'/25</span></div><div style="font-size:12px;color:var(--text-400);margin-top:4px;">P:'+r.probability+' I:'+r.impact+' · '+(r.owner||'—')+' · '+r.status+'</div><div style="font-size:12px;color:var(--text-300);margin-top:4px;">'+(r.mitigation||'No mitigation')+'</div></div>').join(''):'<div style="text-align:center;padding:30px;color:var(--text-400);">No risks.</div>';
+  html+='</div>';
+  // Issues tab
+  html+='<div class="detail-panel" id="dtab-4" style="display:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;"><div class="section-title">Issues ('+pi.length+')</div><button class="btn-primary-custom" onclick="openNewIssue(\''+p.id+'\')"><i class="fas fa-plus"></i> Add</button></div>';
+  html+=pi.length?pi.map(i=>'<div style="padding:12px;background:var(--bg-800);border-radius:8px;margin-bottom:8px;border:1px solid var(--border);"><div style="display:flex;justify-content:space-between;"><div style="font-weight:600;">'+i.name+'</div><span class="badge-status '+(i.severity==='Critical'?'priority-critical':i.severity==='High'?'priority-high':'priority-medium')+'">'+i.severity+'</span></div><div style="font-size:12px;color:var(--text-400);margin-top:4px;">'+(i.owner||'—')+' · ETA: '+(i.eta||'—')+' · '+i.status+'</div></div>').join(''):'<div style="text-align:center;padding:30px;color:var(--text-400);">No issues.</div>';
+  html+='</div>';
+  // Actions tab
+  html+='<div class="detail-panel" id="dtab-5" style="display:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;"><div class="section-title">Actions ('+pac.length+')</div><button class="btn-primary-custom" onclick="openNewAction()"><i class="fas fa-plus"></i> Add</button></div>';
+  html+=pac.length?pac.map(a=>'<div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg-800);border-radius:8px;margin-bottom:6px;border:1px solid var(--border);"><input type="checkbox" '+(a.status==='Completed'?'checked':'')+' onchange="toggleActionComplete(\''+a.id+'\',this.checked);openProjectDetail(\''+p.id+'\')" style="accent-color:var(--primary);"><div style="flex:1;'+(a.status==='Completed'?'opacity:0.5;text-decoration:line-through;':'')+'"><div style="font-size:13px;font-weight:600;">'+a.name+'</div><div style="font-size:11px;color:var(--text-400);">'+(a.owner||'—')+' · Due: '+(a.due||'—')+'</div></div></div>').join(''):'<div style="text-align:center;padding:30px;color:var(--text-400);">No actions.</div>';
+  html+='</div>';
+  // Budget tab
+  const rem=(+p.budget||0)-(+p.spent||0);
+  html+='<div class="detail-panel" id="dtab-6" style="display:none;"><div class="grid-3" style="margin-bottom:20px;"><div class="kpi-card" style="--accent-color:var(--primary)"><div class="kpi-label">Budget</div><div class="kpi-value" style="font-size:20px;">'+fmtC(p.budget||0)+'</div></div><div class="kpi-card" style="--accent-color:'+(bp>100?'var(--danger)':'var(--success)')+'"><div class="kpi-label">Spent</div><div class="kpi-value" style="font-size:20px;">'+fmtC(p.spent||0)+'</div><div class="kpi-sub">'+bp+'%</div></div><div class="kpi-card" style="--accent-color:var(--accent)"><div class="kpi-label">Remaining</div><div class="kpi-value" style="font-size:20px;">'+fmtC(rem)+'</div></div></div></div>';
+  // Meetings tab
+  html+='<div class="detail-panel" id="dtab-7" style="display:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;"><div class="section-title">Meetings ('+pm.length+')</div><button class="btn-primary-custom" onclick="openNewMeeting(\''+p.id+'\')"><i class="fas fa-plus"></i> Add</button></div>';
+  html+=pm.length?pm.map(m=>'<div style="padding:14px;background:var(--bg-800);border-radius:8px;margin-bottom:8px;border:1px solid var(--border);"><div style="font-weight:700;">'+m.title+'</div><div style="font-size:11px;color:var(--text-400);">'+(m.date||'')+' · '+(m.type||'')+' · '+(m.facilitator||'')+'</div>'+(m.notes?'<div style="margin-top:8px;font-size:12px;color:var(--text-300);">'+m.notes+'</div>':'')+'</div>').join(''):'<div style="text-align:center;padding:30px;color:var(--text-400);">No meetings.</div>';
+  html+='</div>';
+  // Changes tab
+  html+='<div class="detail-panel" id="dtab-8" style="display:none;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;"><div class="section-title">Changes ('+pch.length+')</div><button class="btn-primary-custom" onclick="openNewChange(\''+p.id+'\')"><i class="fas fa-plus"></i> Add</button></div>';
+  html+=pch.length?pch.map(c=>'<div style="padding:12px;background:var(--bg-800);border-radius:8px;margin-bottom:8px;border:1px solid var(--border);"><div style="display:flex;justify-content:space-between;"><div style="font-weight:600;">'+c.desc+'</div><span class="badge-status '+(c.approval==='Approved'?'status-completed':c.approval==='Rejected'?'status-delayed':'status-not-started')+'">'+c.approval+'</span></div><div style="font-size:12px;color:var(--text-400);">'+(c.requestor||'—')+' · '+(c.date||'')+' · Impact: '+c.impact+'</div></div>').join(''):'<div style="text-align:center;padding:30px;color:var(--text-400);">No change requests.</div>';
+  html+='</div>';
+  document.getElementById('detail-content-area').innerHTML=html;
+}
+// ── GANTT ──
+function renderGantt(){
+  const zoom=document.getElementById('gantt-zoom')?.value||'month',fpid=document.getElementById('gantt-project')?.value||'',con=document.getElementById('gantt-container');if(!con)return;
+  const today=new Date();let start,end,periods=[],pLabel;
+  if(zoom==='month'){start=new Date(today.getFullYear(),today.getMonth()-2,1);end=new Date(today.getFullYear(),today.getMonth()+7,0);let d=new Date(start);while(d<=end){periods.push(new Date(d));d=new Date(d.getFullYear(),d.getMonth()+1,1);}pLabel=d=>d.toLocaleString('default',{month:'short',year:'2-digit'});}
+  else if(zoom==='quarter'){start=new Date(today.getFullYear()-1,0,1);end=new Date(today.getFullYear()+1,11,31);for(let y=start.getFullYear();y<=end.getFullYear();y++)for(let q=0;q<4;q++)periods.push(new Date(y,q*3,1));pLabel=d=>'Q'+(Math.floor(d.getMonth()/3)+1)+' '+d.getFullYear();}
+  else{start=new Date(today.getFullYear()-1,0,1);end=new Date(today.getFullYear()+3,11,31);for(let y=start.getFullYear();y<=end.getFullYear();y++)periods.push(new Date(y,0,1));pLabel=d=>d.getFullYear();}
+  const totMs=end-start,pct=d=>Math.max(0,Math.min(100,(new Date(d)-start)/totMs*100)),pctD=(s,e)=>Math.max(0.3,(new Date(e)-new Date(s))/totMs*100);
+  let projects=state.projects;if(fpid)projects=projects.filter(p=>p.id===fpid);
+  const tasks=[];
+  projects.forEach(p=>{if(!p.start||!p.end)return;tasks.push({name:p.name,owner:p.pm||'—',start:p.start,end:p.end,progress:p.progress||0,critical:p.status==='Delayed',color:p.status==='Completed'?'#10b981':p.status==='Delayed'?'#B85C00':p.status==='At Risk'?'#f59e0b':'#3b82f6'});state.activities.filter(a=>a.projectId===p.id&&a.start&&a.end).forEach(a=>tasks.push({name:'  └ '+a.name,owner:a.owner||'—',start:a.start,end:a.end,progress:a.progress||0,critical:a.critical==='true'||a.critical===true,color:a.critical==='true'?'#B85C00':'#6366f1'}));});
+  const mw=Math.max(800,periods.length*120);
+  con.innerHTML='<div style="min-width:'+mw+'px;"><div class="gantt-header-row"><div class="gantt-task-col">Task / Project</div><div class="gantt-timeline-col">'+periods.map(d=>'<div class="gantt-month">'+pLabel(d)+'</div>').join('')+'</div></div>'+(tasks.length?tasks.map(t=>'<div class="gantt-row '+(t.critical?'critical':'')+'"><div class="gantt-task-info"><div class="gantt-task-name">'+t.name+'</div><div class="gantt-task-owner">'+t.owner+'</div></div><div class="gantt-bar-area"><div class="gantt-bar" style="left:'+pct(t.start)+'%;width:'+pctD(t.start,t.end)+'%;background:'+t.color+'" title="'+t.name+': '+t.start+' → '+t.end+'"><div class="bar-progress" style="width:'+t.progress+'%;background:white;"></div><span style="position:relative;z-index:1;font-size:10px;">'+t.progress+'%</span></div></div></div>').join(''):'<div style="text-align:center;padding:40px;color:var(--text-400);">Add projects with start/end dates to see the Gantt chart.</div>')+'</div>';
+}
+// ── MILESTONES PAGE ──
+function renderMilestonesPage(){
+  const today=new Date().toISOString().split('T')[0];
+  const sc={'Pending':'status-not-started','On Track':'status-on-track','At Risk':'status-at-risk','Completed':'status-completed','Missed':'status-delayed'};
+  const grp={'Overdue':state.milestones.filter(m=>m.date<today&&m.status!=='Completed'),'This Week':state.milestones.filter(m=>m.date>=today&&m.date<=new Date(Date.now()+7*86400000).toISOString().split('T')[0]&&m.status!=='Completed'),'Upcoming':state.milestones.filter(m=>m.date>new Date(Date.now()+7*86400000).toISOString().split('T')[0]&&m.status!=='Completed'),'Completed':state.milestones.filter(m=>m.status==='Completed')};
+  let html='';for(const[label,items]of Object.entries(grp)){if(!items.length)continue;html+='<div style="margin-bottom:20px;"><div style="font-size:12px;font-weight:700;color:var(--text-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">'+label+' ('+items.length+')</div>';html+=items.map(m=>'<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg-700);border-radius:10px;margin-bottom:6px;border:1px solid var(--border);"><div style="width:10px;height:10px;border-radius:50%;background:'+(label==='Overdue'?'var(--danger)':label==='Completed'?'var(--success)':label==='This Week'?'var(--warning)':'var(--primary)')+';flex-shrink:0;"></div><div style="flex:1;"><div style="font-weight:700;">'+m.name+'</div><div style="font-size:11px;color:var(--text-400);">'+(m.projectName||'—')+' · '+(m.owner||'')+(m.owner?' · ':'')+(m.date||'')+'</div>'+(m.desc?'<div style="font-size:12px;color:var(--text-300);">'+m.desc+'</div>':'')+'</div><span class="badge-status '+(sc[m.status]||'status-not-started')+'">'+m.status+'</span><button class="btn-xs danger" onclick="deleteMilestone(\''+m.id+'\');renderMilestonesPage()"><i class="fas fa-trash"></i></button></div>').join('');html+='</div>';}
+  if(!html)html='<div style="text-align:center;padding:60px;color:var(--text-400);opacity:0.5;"><i class="fas fa-flag" style="font-size:40px;display:block;margin-bottom:12px;"></i>No milestones yet.</div>';
+  document.getElementById('milestones-page-content').innerHTML=html;
+}
+// ── ACTIVITIES ──
+function renderActivities(){
+  const f=document.getElementById('activity-project-filter');if(f)f.innerHTML='<option value="">All Projects</option>'+state.projects.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('');
+  const fv=f?.value||'';let acts=state.activities;if(fv)acts=acts.filter(a=>a.projectId===fv);
+  const sc={'Not Started':'status-not-started','In Progress':'status-on-track','Completed':'status-completed','Blocked':'status-delayed','Cancelled':'status-at-risk'};
+  document.getElementById('activities-tbody').innerHTML=acts.map((a,i)=>'<tr><td style="font-family:monospace;font-size:11px;color:var(--text-400);">T-'+String(i+1).padStart(3,'0')+'</td><td style="font-weight:600;">'+a.name+'</td><td>'+(a.owner||'—')+'</td><td>'+(a.dept||'—')+'</td><td>'+(a.start||'—')+'</td><td>'+(a.end||'—')+'</td><td>'+(a.start&&a.end?calcDur(a.start,a.end)+'d':'—')+'</td><td><span class="badge-status '+(sc[a.status]||'status-not-started')+'">'+(a.status||'—')+'</span></td><td><div style="display:flex;align-items:center;gap:6px;"><div class="progress-bar-custom" style="width:60px;"><div class="progress-fill" style="width:'+(a.progress||0)+'%;background:var(--primary)"></div></div><span style="font-size:11px;">'+(a.progress||0)+'%</span></div></td><td><span class="badge-status '+(a.priority==='Critical'?'priority-critical':a.priority==='High'?'priority-high':'priority-medium')+'">'+(a.priority||'—')+'</span></td><td>'+(a.critical==='true'||a.critical===true?'<span style="color:#B85C00;font-weight:700;">●</span>':'—')+'</td><td><button class="btn-xs danger" onclick="deleteActivity(\''+a.id+'\');renderActivities()"><i class="fas fa-trash"></i></button></td></tr>').join('')||'<tr><td colspan="12" style="text-align:center;padding:30px;color:var(--text-400);">No activities.</td></tr>';
+}
+// ── ACTIONS ──
+function renderActions(){
+  const today=new Date().toISOString().split('T')[0],sf=document.getElementById('action-status-filter')?.value||'',pf=document.getElementById('action-priority-filter')?.value||'';
+  let acts=state.actions;if(sf==='overdue')acts=acts.filter(a=>a.due<today&&a.status!=='Completed');else if(sf)acts=acts.filter(a=>a.status===sf);if(pf)acts=acts.filter(a=>a.priority===pf);
+  const sc={'Open':'status-not-started','In Progress':'status-on-track','Completed':'status-completed'};
+  document.getElementById('actions-tbody').innerHTML=acts.map(a=>{const ov=a.due&&a.due<today&&a.status!=='Completed';return'<tr '+(ov?'style="background:rgba(239,68,68,0.04);"':'')+'><td style="font-weight:600;">'+a.name+(ov?' <span style="color:#B85C00;font-size:10px;">[OVERDUE]</span>':'')+'</td><td>'+(a.owner||'—')+'</td><td style="color:'+(ov?'#B85C00':'inherit')+'">'+(a.due||'—')+'</td><td><span class="badge-status '+(sc[a.status]||'status-not-started')+'">'+(a.status||'Open')+'</span></td><td><span class="badge-status '+(a.priority==='Critical'?'priority-critical':a.priority==='High'?'priority-high':a.priority==='Medium'?'priority-medium':'priority-low')+'">'+(a.priority||'—')+'</span></td><td>'+(a.category||'—')+'</td><td style="max-width:200px;font-size:12px;color:var(--text-400);">'+(a.comments||'—')+'</td><td><div style="display:flex;gap:4px;"><button class="btn-xs" title="Mark Done / Reopen — Toggle this action between Completed and Open status" onclick="toggleActionComplete(\''+a.id+'\','+(a.status!=='Completed')+');renderActions()">'+(a.status==='Completed'?'Reopen':'Done')+'</button><button class="btn-xs danger" onclick="deleteAction(\''+a.id+'\');renderActions()"><i class="fas fa-trash"></i></button></div></td></tr>';}).join('')||'<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-400);">No actions.</td></tr>';
+}
+// ── MEETINGS ──
+function renderMeetings(){
+  const el=document.getElementById('meetings-list');
+  if(!state.meetings.length){el.innerHTML='<div style="text-align:center;padding:60px;color:var(--text-400);opacity:0.5;"><i class="fas fa-users" style="font-size:40px;display:block;margin-bottom:12px;"></i>No meetings recorded.</div>';return;}
+  el.innerHTML=[...state.meetings].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(m=>'<div class="card-glass" style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div><div style="font-size:15px;font-weight:700;">'+m.title+'</div><div style="font-size:12px;color:var(--text-400);margin-top:4px;"><i class="fas fa-calendar" style="margin-right:4px;"></i>'+(m.date||'')+' &nbsp;<i class="fas fa-user" style="margin-right:4px;"></i>'+(m.facilitator||'')+' &nbsp;<i class="fas fa-tag" style="margin-right:4px;"></i>'+(m.type||'')+'</div>'+(m.attendees?'<div style="font-size:11px;color:var(--text-300);margin-top:4px;">'+m.attendees+'</div>':'')+'</div><div style="display:flex;gap:6px;"><span class="badge-status status-not-started">'+(m.projectName||'General')+'</span><button class="btn-xs danger" onclick="deleteMeeting(\''+m.id+'\');renderMeetings()"><i class="fas fa-trash"></i></button></div></div>'+(m.notes?'<div class="divider"></div><div style="font-size:13px;color:var(--text-200);line-height:1.7;">'+m.notes+'</div>':'')+'</div>').join('');
+}
+// ── RISKS ──
+function renderRisks(){
+  const cells=[];for(let prob=5;prob>=1;prob--)for(let imp=1;imp<=5;imp++){const s=prob*imp,c=state.risks.filter(r=>+r.probability===prob&&+r.impact===imp&&r.status!=='Closed').length;cells.push({prob,imp,s,c});}
+  document.getElementById('risk-heatmap').innerHTML='<div class="heatmap-grid">'+cells.map(c=>'<div class="heatmap-cell '+(c.s>=15?'heat-high':c.s>=8?'heat-medium':'heat-low')+'" title="P:'+c.prob+' I:'+c.imp+'">'+(c.c>0?'<span style="font-size:18px;font-weight:800;">'+c.c+'</span>':'')+'</div>').join('')+'</div>';
+  const open=state.risks.filter(r=>r.status!=='Closed'&&r.status!=='Mitigated');
+  const crit=open.filter(r=>r.probability*r.impact>=15).length,high=open.filter(r=>r.probability*r.impact>=9&&r.probability*r.impact<15).length,med=open.filter(r=>r.probability*r.impact>=5&&r.probability*r.impact<9).length,low=open.filter(r=>r.probability*r.impact<5).length;
+  document.getElementById('risk-summary').innerHTML=[['Critical',crit,'var(--danger)'],['High',high,'var(--warning)'],['Medium',med,'var(--primary)'],['Low',low,'var(--success)']].map(([l,c,col])=>'<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);"><div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:50%;background:'+col+';"></div><span style="font-size:13px;font-weight:600;">'+l+'</span></div><span style="font-size:20px;font-weight:800;color:'+col+';">'+c+'</span></div>').join('')+'<div style="padding:10px 0;font-size:12px;color:var(--text-400);">Total open: '+open.length+' / '+state.risks.length+'</div>';
+  const pc={'Critical':'priority-critical','High':'priority-high','Medium':'priority-medium','Low':'priority-low'};
+  document.getElementById('risks-tbody').innerHTML=state.risks.map(r=>{const sv=r.probability*r.impact,sl=sv>=15?'Critical':sv>=9?'High':sv>=5?'Medium':'Low';return'<tr><td style="font-weight:600;max-width:200px;">'+r.name+'</td><td>'+(r.projectName||'—')+'</td><td style="font-weight:700;">'+r.probability+'</td><td style="font-weight:700;">'+r.impact+'</td><td><span class="badge-status '+pc[sl]+'">'+sv+' '+sl+'</span></td><td>'+(r.owner||'—')+'</td><td>'+(r.date||'—')+'</td><td><span class="badge-status '+(r.status==='Closed'||r.status==='Mitigated'?'status-completed':r.status==='Monitoring'?'status-at-risk':'status-not-started')+'">'+r.status+'</span></td><td style="max-width:160px;font-size:12px;color:var(--text-300);">'+(r.mitigation||'—')+'</td><td><button class="btn-xs danger" onclick="deleteRisk(\''+r.id+'\');renderRisks()"><i class="fas fa-trash"></i></button></td></tr>';}).join('')||'<tr><td colspan="10" style="text-align:center;padding:30px;color:var(--text-400);">No risks.</td></tr>';
+}
+// ── ISSUES ──
+function renderIssues(){
+  const sc={'Low':'priority-low','Medium':'priority-medium','High':'priority-high','Critical':'priority-critical'};
+  document.getElementById('issues-tbody').innerHTML=state.issues.map(i=>'<tr><td style="font-weight:600;">'+i.name+'</td><td>'+(i.projectName||'—')+'</td><td><span class="badge-status '+(sc[i.severity]||'priority-medium')+'">'+i.severity+'</span></td><td>'+(i.owner||'—')+'</td><td>'+(i.eta||'—')+'</td><td style="max-width:180px;font-size:12px;color:var(--text-300);">'+(i.resolution||'—')+'</td><td>'+(i.escalation||'None')+'</td><td><span class="badge-status '+(i.status==='Resolved'||i.status==='Closed'?'status-completed':i.status==='In Progress'?'status-on-track':'status-not-started')+'">'+i.status+'</span></td><td><button class="btn-xs danger" onclick="deleteIssue(\''+i.id+'\');renderIssues()"><i class="fas fa-trash"></i></button></td></tr>').join('')||'<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--text-400);">No issues.</td></tr>';
+}
+// ── CHANGES ──
+function renderChanges(){
+  let n=1;document.getElementById('changes-tbody').innerHTML=state.changes.map(c=>'<tr><td style="font-family:monospace;font-size:11px;color:var(--text-400);">CR-'+String(n++).padStart(3,'0')+'</td><td>'+(c.projectName||'—')+'</td><td>'+(c.requestor||'—')+'</td><td>'+(c.date||'—')+'</td><td style="max-width:200px;">'+(c.desc||'—')+'</td><td><span class="badge-status '+(c.impact==='Critical'?'priority-critical':c.impact==='High'?'priority-high':'priority-medium')+'">'+(c.impact||'—')+'</span></td><td><span class="badge-status '+(c.approval==='Approved'?'status-completed':c.approval==='Rejected'?'status-delayed':'status-not-started')+'">'+(c.approval||'Pending')+'</span></td><td><button class="btn-xs danger" onclick="deleteChange(\''+c.id+'\');renderChanges()"><i class="fas fa-trash"></i></button></td></tr>').join('')||'<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-400);">No change requests.</td></tr>';
+}
+// ── DEPENDENCIES ──
+function renderDependencies(){
+  const crit=state.activities.filter(a=>a.critical==='true'||a.critical===true),blk=state.activities.filter(a=>a.status==='Blocked');
+  document.getElementById('dependencies-content').innerHTML='<div class="grid-2" style="margin-bottom:20px;"><div class="card-glass"><div class="section-title" style="margin-bottom:12px;">Critical Path ('+crit.length+')</div>'+(crit.length?crit.map(a=>'<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="width:8px;height:8px;background:var(--danger);border-radius:50%;"></div><div style="flex:1;"><div style="font-size:13px;font-weight:600;">'+a.name+'</div><div style="font-size:11px;color:var(--text-400);">'+(a.owner||'')+(a.start?' · '+a.start:'')+' → '+(a.end||'')+'</div></div></div>').join(''):'<div style="padding:20px;text-align:center;color:var(--text-400);">None defined</div>')+'</div><div class="card-glass"><div class="section-title" style="margin-bottom:12px;">Blocked Tasks ('+blk.length+')</div>'+(blk.length?blk.map(a=>'<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="width:8px;height:8px;background:var(--warning);border-radius:50%;"></div><div style="font-size:13px;font-weight:600;">'+a.name+'</div></div>').join(''):'<div style="padding:20px;text-align:center;color:var(--text-400);">None blocked</div>')+'</div></div><div class="card-glass"><div class="section-title" style="margin-bottom:12px;">Activity Map by Project</div>'+state.projects.map(p=>{const pts=state.activities.filter(a=>a.projectId===p.id);return'<div style="padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;"><div style="font-weight:700;margin-bottom:8px;">'+p.name+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;">'+(pts.map(t=>'<div style="padding:3px 10px;background:'+(t.critical==='true'?'rgba(239,68,68,0.15)':'rgba(59,130,246,0.1)')+';border-radius:4px;font-size:11px;color:'+(t.critical==='true'?'var(--danger)':'var(--primary-light)')+';">'+t.name+'</div>').join('')||'<span style="font-size:12px;color:var(--text-400);">No activities</span>')+'</div></div>';}).join('')+'</div>';
+}
+// ── RESOURCES ──
+function renderResources(){
+  destroyCharts(['resourceUtilChart']);
+  const dark=document.documentElement.getAttribute('data-theme')!=='light';
+  const tc=dark?'#94a3b8':'#64748b',gc=dark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.06)';
+  const res=state.resources,ctx=document.getElementById('resourceUtilChart');
+  if(ctx&&res.length)charts.resourceUtilChart=new Chart(ctx,{type:'bar',data:{labels:res.map(r=>r.name),datasets:[{label:'Util %',data:res.map(r=>r.workload||r.capacity||100),backgroundColor:res.map(r=>(r.workload||100)>100?'rgba(184,92,0,0.75)':(r.workload||100)>80?'rgba(245,158,11,0.7)':'rgba(16,185,129,0.7)'),borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tc,font:{size:11}},grid:{color:gc}},y:{ticks:{color:tc},grid:{color:gc},max:150}}}});
+  else if(ctx)ctx.parentElement.innerHTML='<div style="text-align:center;padding:40px;color:var(--text-400);">No resources to display</div>';
+  const colors=['#3b82f6','#10b981','#f59e0b','#B85C00','#8b5cf6','#06b6d4','#f97316','#ec4899'];
+  document.getElementById('resource-allocation-list').innerHTML=res.map((r,i)=>{const ut=r.workload||r.capacity||100,col=ut>100?'var(--danger)':ut>80?'var(--warning)':'var(--success)';return'<div class="resource-row"><div class="resource-avatar" style="background:'+colors[i%colors.length]+'">'+r.name.charAt(0)+'</div><div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:13px;">'+r.name+'</div><div style="font-size:11px;color:var(--text-400);">'+(r.role||'—')+'</div></div><div class="util-bar"><div class="util-fill" style="width:'+Math.min(ut,100)+'%;background:'+col+';"></div></div><div class="util-pct" style="color:'+col+';">'+ut+'%</div>'+(ut>100?'<span style="color:#B85C00;font-size:10px;font-weight:700;margin-left:4px;">OVER</span>':'')+'</div>';}).join('')||'<div style="padding:20px;text-align:center;color:var(--text-400);">No resources added</div>';
+  document.getElementById('resource-directory').innerHTML='<div class="grid-3">'+res.map((r,i)=>'<div style="padding:16px;background:var(--bg-800);border:1px solid var(--border);border-radius:10px;"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"><div style="width:40px;height:40px;border-radius:50%;background:'+colors[i%colors.length]+';display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;">'+r.name.charAt(0)+'</div><div><div style="font-weight:700;">'+r.name+'</div><div style="font-size:11px;color:var(--text-400);">'+(r.role||'—')+'</div></div></div><div style="font-size:12px;color:var(--text-400);">'+(r.dept?'<div><i class="fas fa-building" style="width:14px;"></i> '+r.dept+'</div>':'')+(r.email?'<div><i class="fas fa-envelope" style="width:14px;"></i> '+r.email+'</div>':'')+'<div><i class="fas fa-percent" style="width:14px;"></i> '+(r.capacity||100)+'% capacity</div></div><button class="btn-xs danger" style="margin-top:8px;" onclick="deleteResource(\''+r.id+'\');renderResources()"><i class="fas fa-trash"></i> Remove</button></div>').join('')+'</div>';
+}
+// ── BUDGET ──
+function renderBudget(){
+  const tb=state.projects.reduce((s,p)=>s+(+p.budget||0),0),ts=state.projects.reduce((s,p)=>s+(+p.spent||0),0),bp=tb?Math.round(ts/tb*100):0;
+  document.getElementById('budget-content').innerHTML='<div class="grid-4" style="margin-bottom:20px;"><div class="kpi-card" style="--accent-color:var(--primary)"><div class="kpi-label">Portfolio Budget</div><div class="kpi-value" style="font-size:22px;">'+fmtC(tb)+'</div></div><div class="kpi-card" style="--accent-color:#B85C00"><div class="kpi-label">Total Spent</div><div class="kpi-value" style="font-size:22px;">'+fmtC(ts)+'</div><div class="kpi-sub">'+bp+'% burn</div></div><div class="kpi-card" style="--accent-color:'+(tb-ts<0?'var(--danger)':'var(--success)')+'"><div class="kpi-label">Remaining</div><div class="kpi-value" style="font-size:22px;">'+fmtC(tb-ts)+'</div></div><div class="kpi-card" style="--accent-color:var(--warning)"><div class="kpi-label">Over Budget</div><div class="kpi-value" style="font-size:22px;">'+state.projects.filter(p=>+p.spent>+p.budget&&+p.budget>0).length+'</div><div class="kpi-sub">projects</div></div></div><div class="card-glass"><div class="section-title" style="margin-bottom:16px;">Budget Breakdown</div><table class="table-custom"><thead><tr><th>Project</th><th>Budget</th><th>Spent</th><th>Remaining</th><th>Burn %</th><th>Status</th></tr></thead><tbody>'+state.projects.map(p=>{const b=+p.budget||0,sp=+p.spent||0,r=b-sp,pct=b?Math.round(sp/b*100):0;return'<tr><td style="font-weight:600;">'+p.name+'</td><td>'+fmtC(b)+'</td><td>'+fmtC(sp)+'</td><td style="color:'+(r<0?'#B85C00':'var(--success)')+'">'+fmtC(r)+'</td><td><div style="display:flex;align-items:center;gap:6px;"><div class="progress-bar-custom" style="width:80px;"><div class="progress-fill" style="width:'+Math.min(pct,100)+'%;background:'+(pct>100?'var(--danger)':pct>80?'var(--warning)':'var(--success)')+'"></div></div><span style="font-size:11px;font-weight:700;">'+pct+'%</span></div></td><td><span class="badge-status '+(pct>100?'status-delayed':pct>80?'status-at-risk':'status-on-track')+'">'+(pct>100?'Over':pct>80?'At Risk':'OK')+'</span></td></tr>';}).join('')||'<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--text-400);">No budget data.</td></tr>'+'</tbody></table></div>';
+}
+// ── AI ──
+function renderAIPage(){
+  const sel=document.getElementById('ai-project-focus');if(sel)sel.innerHTML='<option value="">All Projects</option>'+state.projects.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('');
+  const today=new Date().toISOString().split('T')[0],ov=state.actions.filter(a=>a.due<today&&a.status!=='Completed').length,ps=state.projects;
+  document.getElementById('ai-quick-stats').innerHTML='<div style="display:flex;flex-direction:column;gap:10px;">'+[['fas fa-folder','var(--primary)',ps.length+' projects in portfolio'],['fas fa-chart-bar','var(--success)','Avg '+(ps.length?Math.round(ps.reduce((s,p)=>s+(+p.progress||0),0)/ps.length):0)+'% completion'],['fas fa-exclamation-triangle','var(--danger)',state.risks.filter(r=>r.status!=='Closed').length+' open risks'],['fas fa-bug','var(--warning)',state.issues.filter(i=>i.status!=='Closed').length+' open issues'],['fas fa-clock','var(--orange)',ov+' overdue actions'],['fas fa-heartbeat',calcHealthScore()>70?'var(--success)':calcHealthScore()>40?'var(--warning)':'var(--danger)','Health score: '+calcHealthScore()+'/100']].map(([icon,color,text])=>'<div style="display:flex;align-items:center;gap:8px;font-size:13px;"><i class="'+icon+'" style="color:'+color+';width:16px;"></i><span style="color:var(--text-200);">'+text+'</span></div>').join('')+'</div>';
+}
+function generateAIInsight(){
+  const type=document.getElementById('ai-insight-type').value,pid=document.getElementById('ai-project-focus').value,out=document.getElementById('ai-output');
+  out.textContent='Analyzing...';out.classList.add('ai-typing');
+  const ps=pid?state.projects.filter(p=>p.id===pid):state.projects,today=new Date().toISOString().split('T')[0];
+  const ov=state.actions.filter(a=>a.due<today&&a.status!=='Completed'),or=state.risks.filter(r=>r.status!=='Closed'),oi=state.issues.filter(i=>i.status!=='Closed');
+  const del=ps.filter(p=>p.status==='Delayed'),ar=ps.filter(p=>p.status==='At Risk'),h=calcHealthScore();
+  setTimeout(()=>{
+    out.classList.remove('ai-typing');const sep='━'.repeat(55),ts=new Date().toLocaleString();let txt='';
+    if(type==='summary'){txt='PORTFOLIO SUMMARY\n'+sep+'\nGenerated: '+ts+'\n\nTotal: '+ps.length+' | On Track: '+ps.filter(p=>p.status==='On Track').length+' | Completed: '+ps.filter(p=>p.status==='Completed').length+'\nDelayed: '+del.length+' | At Risk: '+ar.length+' | Health: '+h+'/100\n\nPROJECTS:\n'+ps.map(p=>'• '+p.name+' ['+p.status+'] '+(p.progress||0)+'% | PM: '+(p.pm||'N/A')).join('\n')+'\n\n'+sep+'\nFINDINGS\n'+sep+'\n'+(del.length?'⚠ '+del.length+' delayed project(s) need recovery plans.':'✓ No projects delayed.')+'\n'+(ar.length?'⚠ '+ar.length+' at-risk project(s) require attention.':'')+'\n'+(ov.length?'⚠ '+ov.length+' overdue actions need follow-up.':'✓ Actions on schedule.')+'\n'+(or.filter(r=>r.probability*r.impact>=15).length?'🔴 Critical risks require mitigation.':'✓ No critical risks.');}
+    else if(type==='risks'){txt='RISK ANALYSIS\n'+sep+'\nGenerated: '+ts+'\n\nTotal: '+state.risks.length+' | Open: '+or.length+' | Critical: '+or.filter(r=>r.probability*r.impact>=15).length+'\n\nCRITICAL RISKS:\n'+or.filter(r=>r.probability*r.impact>=15).map(r=>'🔴 '+r.name+'\n   P:'+r.probability+'×I:'+r.impact+'='+r.probability*r.impact+' | Owner: '+(r.owner||'N/A')+'\n   Mitigation: '+(r.mitigation||'NOT DEFINED')).join('\n\n')+'\n\nHIGH RISKS:\n'+or.filter(r=>r.probability*r.impact>=9&&r.probability*r.impact<15).map(r=>'🟡 '+r.name+' ['+(r.probability*r.impact)+'/25] — '+(r.owner||'N/A')).join('\n');}
+    else if(type==='delays'){txt='DELAY ANALYSIS\n'+sep+'\nGenerated: '+ts+'\n\nDELAYED:\n'+del.map(p=>'🔴 '+p.name+' | PM: '+(p.pm||'N/A')+' | '+(p.progress||0)+'% | Due: '+(p.end||'N/A')).join('\n')+'\n\nAT RISK:\n'+ar.map(p=>'🟡 '+p.name+' | '+(p.progress||0)+'% | Health: '+p.health).join('\n')+'\n\nBLOCKED TASKS:\n'+state.activities.filter(a=>a.status==='Blocked').map(a=>'⛔ '+a.name+' | '+(a.owner||'N/A')).join('\n')+'\n\nOVERDUE ACTIONS:\n'+ov.map(a=>'⏰ '+a.name+' | Due: '+a.due+' | '+(a.owner||'N/A')).join('\n');}
+    else if(type==='priorities'){const scored=ps.map(p=>{let sc=0;if(p.priority==='Critical')sc+=40;else if(p.priority==='High')sc+=30;else if(p.priority==='Medium')sc+=20;else sc+=10;if(p.status==='Delayed')sc+=30;if(p.status==='At Risk')sc+=20;if(p.health==='Red')sc+=20;if(p.health==='Amber')sc+=10;sc-=(p.progress||0)*0.1;return{...p,score:sc};}).sort((a,b)=>b.score-a.score);txt='RECOMMENDED PRIORITIES\n'+sep+'\nGenerated: '+ts+'\n\n'+scored.map((p,i)=>(i+1)+'. '+p.name+'\n   Score: '+p.score.toFixed(0)+' | '+p.status+' | Health: '+(p.health||'N/A')+' | '+(p.progress||0)+'%\n   → '+(p.status==='Delayed'?'Escalate — recovery plan needed':p.status==='At Risk'?'Schedule steering review':p.health==='Red'?'Address health issues':'Maintain trajectory')).join('\n\n');}
+    else if(type==='workload'){txt='WORKLOAD ANALYSIS\n'+sep+'\nGenerated: '+ts+'\n\nRESOURCE STATUS:\n'+state.resources.map(r=>{const u=r.workload||r.capacity||100;return(u>100?'🔴':u>80?'🟡':'🟢')+' '+r.name+' ('+(r.role||'N/A')+') — '+u+'%'+(u>100?' OVERALLOCATED':u>80?' HIGH LOAD':'');}).join('\n')+'\n\nACTION OWNERS:\n'+[...new Set(state.activities.map(a=>a.owner).filter(Boolean))].map(o=>{const t=state.activities.filter(a=>a.owner===o);return o+': '+t.filter(a=>a.status!=='Completed').length+' active / '+t.length+' total';}).join('\n');}
+    else if(type==='weekly'){txt='WEEKLY STATUS REPORT\n'+sep+'\nWeek of: '+new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'\n\n1. PORTFOLIO: '+ps.length+' projects | Health: '+h+'/100 | '+(h>=80?'🟢 HEALTHY':h>=60?'🟡 NEEDS ATTENTION':'🔴 CRITICAL')+'\n\n2. STATUS:\n'+ps.map(p=>'• '+p.name+': '+(p.progress||0)+'% ['+p.status+']').join('\n')+'\n\n3. ALERTS:\n'+(del.length?'• '+del.length+' delayed project(s)':'• No delays')+'\n• Open Issues: '+oi.length+' | Overdue Actions: '+ov.length+'\n\n4. THIS WEEK\'S FOCUS:\n'+[...ar,...del].slice(0,3).map(p=>'→ '+p.name+': Escalate monitoring').join('\n');}
+    else if(type==='health'){const score=calcHealthScore();txt='HEALTH ASSESSMENT\n'+sep+'\nDate: '+ts+'\n\nOVERALL SCORE: '+score+'/100\nRating: '+(score>=80?'🟢 HEALTHY':score>=60?'🟡 NEEDS ATTENTION':score>=40?'🟠 AT RISK':'🔴 CRITICAL')+'\n\nINDICATORS:\n'+(ps.length?Math.round(ps.filter(p=>p.status==='On Track'||p.status==='Completed').length/ps.length*100):100)+'% projects on-track\n'+(state.risks.length?Math.round(state.risks.filter(r=>r.mitigation).length/state.risks.length*100):100)+'% risks mitigated\n'+(state.issues.length?Math.round(state.issues.filter(i=>i.status==='Resolved'||i.status==='Closed').length/state.issues.length*100):100)+'% issues closed\n'+(state.actions.length?Math.round(state.actions.filter(a=>a.status==='Completed').length/state.actions.length*100):100)+'% actions done\n\nACTIONS NEEDED:\n'+(score<80&&del.length?'1. Address '+del.length+' delayed projects\n':'1. Maintain current performance\n')+(or.filter(r=>!r.mitigation).length>0?'2. Define '+or.filter(r=>!r.mitigation).length+' missing risk mitigations\n':'2. Risk mitigations adequate\n')+(ov.length>0?'3. Resolve '+ov.length+' overdue actions':'3. Actions on track');}
+    else{txt='PMO MONTHLY REPORT\n'+sep+'\nGenerated: '+ts+'\n\n'+ps.length+' projects | Avg '+(ps.length?Math.round(ps.reduce((s,p)=>s+(+p.progress||0),0)/ps.length):0)+'% completion\n'+ps.map(p=>'• '+p.name+' ['+p.status+'] '+(p.progress||0)+'%').join('\n');}
+    out.textContent=txt;showToast('Insight generated','success');
+  },700);
+}
+function copyAIOutput(){const t=document.getElementById('ai-output').textContent;navigator.clipboard.writeText(t).then(()=>showToast('Copied to clipboard','success')).catch(()=>showToast('Copy failed','warning'));}
+// ── REPORTS ──
+function renderReports(){
+  destroyCharts(['trendChart']);
+  const dark=document.documentElement.getAttribute('data-theme')!=='light',tc=dark?'#94a3b8':'#64748b',gc=dark?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.06)';
+  const ctx=document.getElementById('trendChart');if(!ctx)return;
+  const months=[];const now=new Date();for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d.toLocaleString('default',{month:'short',year:'2-digit'}));}
+  const avg=state.projects.length?Math.round(state.projects.reduce((s,p)=>s+(+p.progress||0),0)/state.projects.length):0;
+  const vals=months.map((_,i)=>Math.max(0,Math.min(100,avg-(5-i)*4)));
+  charts.trendChart=new Chart(ctx,{type:'line',data:{labels:months,datasets:[{label:'Portfolio %',data:vals,borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,0.1)',tension:0.4,fill:true,borderWidth:2,pointRadius:5,pointBackgroundColor:'#3b82f6'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:tc}}},scales:{x:{ticks:{color:tc},grid:{color:gc}},y:{ticks:{color:tc},grid:{color:gc},min:0,max:100}}}});
+}
+// ── SETTINGS ──
+function renderSettings(){
+  document.getElementById('s-company').value=state.settings.companyName||'';
+  document.getElementById('s-director').value=state.settings.director||'';
+  document.getElementById('s-hours').value=state.settings.hours||8;
+  const sc=document.getElementById('s-currency');if(sc){const opts=Array.from(sc.options);const opt=opts.find(o=>o.value===state.settings.currency);if(opt)sc.value=opt.value;}
+}
+function saveSettings(){
+  state.settings.companyName=document.getElementById('s-company').value||'PMO Command Center';
+  state.settings.director=document.getElementById('s-director').value||'';
+  state.settings.hours=+document.getElementById('s-hours').value||8;
+  state.settings.currency=document.getElementById('s-currency').value;
+  document.getElementById('company-name-display').textContent=state.settings.companyName;
+  save();showToast('Settings saved','success');
+}
+// ── CRUD MODALS ──
+function openNewProject(){editingId=null;document.getElementById('project-modal-title').textContent='New Project';['p-name','p-program','p-bu','p-sponsor','p-pm','p-dept','p-desc'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});['p-progress','p-budget','p-spent'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='0';});const t=new Date().toISOString().split('T')[0],l=new Date(Date.now()+90*86400000).toISOString().split('T')[0];document.getElementById('p-start').value=t;document.getElementById('p-end').value=l;document.getElementById('p-status').value='Not Started';document.getElementById('p-priority').value='Medium';document.getElementById('p-phase').value='Initiation';document.getElementById('p-health').value='Green';document.getElementById('p-risk').value='Low';openModal('project-modal');}
+function openEditProject(id){const p=state.projects.find(x=>x.id===id);if(!p)return;editingId=id;document.getElementById('project-modal-title').textContent='Edit Project';document.getElementById('p-name').value=p.name||'';document.getElementById('p-program').value=p.program||'';document.getElementById('p-bu').value=p.bu||'';document.getElementById('p-sponsor').value=p.sponsor||'';document.getElementById('p-pm').value=p.pm||'';document.getElementById('p-dept').value=p.dept||'';document.getElementById('p-desc').value=p.desc||'';document.getElementById('p-progress').value=p.progress||0;document.getElementById('p-budget').value=p.budget||0;document.getElementById('p-spent').value=p.spent||0;document.getElementById('p-start').value=p.start||'';document.getElementById('p-end').value=p.end||'';document.getElementById('p-status').value=p.status||'Not Started';document.getElementById('p-priority').value=p.priority||'Medium';document.getElementById('p-phase').value=p.phase||'Initiation';document.getElementById('p-health').value=p.health||'Green';document.getElementById('p-risk').value=p.riskLevel||'Low';openModal('project-modal');}
+function saveProject(){
+  const name=document.getElementById('p-name').value.trim();if(!name){showToast('Project name required','danger');return;}
+  const proj={id:editingId||uid(),name,program:document.getElementById('p-program').value,bu:document.getElementById('p-bu').value,sponsor:document.getElementById('p-sponsor').value,pm:document.getElementById('p-pm').value,dept:document.getElementById('p-dept').value,desc:document.getElementById('p-desc').value,status:document.getElementById('p-status').value,priority:document.getElementById('p-priority').value,phase:document.getElementById('p-phase').value,health:document.getElementById('p-health').value,riskLevel:document.getElementById('p-risk').value,progress:+document.getElementById('p-progress').value||0,budget:+document.getElementById('p-budget').value||0,spent:+document.getElementById('p-spent').value||0,start:document.getElementById('p-start').value,end:document.getElementById('p-end').value,updated:new Date().toISOString()};
+  if(editingId){const idx=state.projects.findIndex(p=>p.id===editingId);if(idx>=0){proj.created=state.projects[idx].created;state.projects[idx]=proj;}}else{proj.created=new Date().toISOString();state.projects.push(proj);}
+  save();closeModal('project-modal');showToast(editingId?'Project updated':'Project created','success');editingId=null;
+  if(currentPage==='projects')renderProjects();else if(currentPage==='dashboard')renderDashboard();
+}
+function deleteProject(id){confirm2('Delete Project','Permanently delete this project and all its data?',()=>{state.projects=state.projects.filter(p=>p.id!==id);state.activities=state.activities.filter(a=>a.projectId!==id);state.risks=state.risks.filter(r=>r.projectId!==id);state.issues=state.issues.filter(i=>i.projectId!==id);state.milestones=state.milestones.filter(m=>m.projectId!==id);save();showToast('Project deleted','success');if(currentPage==='projects')renderProjects();else renderDashboard();});}
+function openNewActivity(projectId){['a-name','a-owner','a-dept'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('a-progress').value='0';const t=new Date().toISOString().split('T')[0];document.getElementById('a-start').value=t;document.getElementById('a-end').value=t;document.getElementById('a-status').value='Not Started';document.getElementById('a-priority').value='Medium';document.getElementById('a-critical').value='false';const sel=document.getElementById('a-project');sel.innerHTML='<option value="">Select project</option>'+state.projects.map(p=>'<option value="'+p.id+'"'+(p.id===projectId?' selected':'')+'>'+p.name+'</option>').join('');openModal('activity-modal');}
+function saveActivity(){const name=document.getElementById('a-name').value.trim();if(!name){showToast('Name required','danger');return;}const pid=document.getElementById('a-project').value,proj=state.projects.find(p=>p.id===pid);state.activities.push({id:uid(),name,projectId:pid,projectName:proj?.name||'',owner:document.getElementById('a-owner').value,dept:document.getElementById('a-dept').value,start:document.getElementById('a-start').value,end:document.getElementById('a-end').value,status:document.getElementById('a-status').value,priority:document.getElementById('a-priority').value,progress:+document.getElementById('a-progress').value||0,critical:document.getElementById('a-critical').value});save();closeModal('activity-modal');showToast('Activity added','success');if(currentPage==='activities')renderActivities();}
+function deleteActivity(id){state.activities=state.activities.filter(a=>a.id!==id);save();}
+function openNewRisk(projectId){['r-name','r-owner','r-mitigation'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('r-prob').value='3';document.getElementById('r-impact').value='3';document.getElementById('r-status').value='Open';document.getElementById('r-date').value=new Date(Date.now()+30*86400000).toISOString().split('T')[0];const sel=document.getElementById('r-project');sel.innerHTML='<option value="">Select project</option>'+state.projects.map(p=>'<option value="'+p.id+'"'+(p.id===projectId?' selected':'')+'>'+p.name+'</option>').join('');openModal('risk-modal');}
+function saveRisk(){const name=document.getElementById('r-name').value.trim();if(!name){showToast('Description required','danger');return;}const pid=document.getElementById('r-project').value,proj=state.projects.find(p=>p.id===pid);state.risks.push({id:uid(),name,projectId:pid,projectName:proj?.name||'',owner:document.getElementById('r-owner').value,probability:+document.getElementById('r-prob').value,impact:+document.getElementById('r-impact').value,mitigation:document.getElementById('r-mitigation').value,date:document.getElementById('r-date').value,status:document.getElementById('r-status').value});save();closeModal('risk-modal');showToast('Risk added','success');if(currentPage==='risks')renderRisks();}
+function deleteRisk(id){state.risks=state.risks.filter(r=>r.id!==id);save();if(currentPage==='risks')renderRisks();}
+function openNewIssue(projectId){['i-name','i-owner','i-resolution'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('i-severity').value='Medium';document.getElementById('i-status').value='Open';document.getElementById('i-escalation').value='None';document.getElementById('i-eta').value=new Date(Date.now()+14*86400000).toISOString().split('T')[0];const sel=document.getElementById('i-project');sel.innerHTML='<option value="">Select project</option>'+state.projects.map(p=>'<option value="'+p.id+'"'+(p.id===projectId?' selected':'')+'>'+p.name+'</option>').join('');openModal('issue-modal');}
+function saveIssue(){const name=document.getElementById('i-name').value.trim();if(!name){showToast('Description required','danger');return;}const pid=document.getElementById('i-project').value,proj=state.projects.find(p=>p.id===pid);state.issues.push({id:uid(),name,projectId:pid,projectName:proj?.name||'',owner:document.getElementById('i-owner').value,severity:document.getElementById('i-severity').value,eta:document.getElementById('i-eta').value,resolution:document.getElementById('i-resolution').value,escalation:document.getElementById('i-escalation').value,status:document.getElementById('i-status').value});save();closeModal('issue-modal');showToast('Issue logged','success');if(currentPage==='issues')renderIssues();}
+function deleteIssue(id){state.issues=state.issues.filter(i=>i.id!==id);save();if(currentPage==='issues')renderIssues();}
+function openNewAction(){['ac-name','ac-owner','ac-category','ac-comments'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('ac-status').value='Open';document.getElementById('ac-priority').value='Medium';document.getElementById('ac-due').value=new Date(Date.now()+7*86400000).toISOString().split('T')[0];openModal('action-modal');}
+function saveAction(){const name=document.getElementById('ac-name').value.trim();if(!name){showToast('Action required','danger');return;}state.actions.push({id:uid(),name,owner:document.getElementById('ac-owner').value,due:document.getElementById('ac-due').value,status:document.getElementById('ac-status').value,priority:document.getElementById('ac-priority').value,category:document.getElementById('ac-category').value,comments:document.getElementById('ac-comments').value});save();closeModal('action-modal');showToast('Action added','success');updateOverdueBadge();if(currentPage==='actions')renderActions();}
+function deleteAction(id){state.actions=state.actions.filter(a=>a.id!==id);save();updateOverdueBadge();}
+function toggleActionComplete(id,done){const a=state.actions.find(x=>x.id===id);if(a){a.status=done?'Completed':'Open';save();}updateOverdueBadge();}
+function openNewMeeting(projectId){['m-title','m-facilitator','m-attendees','m-notes'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('m-date').value=new Date().toISOString().split('T')[0];document.getElementById('m-type').value='Status Update';const sel=document.getElementById('m-project');sel.innerHTML='<option value="">General</option>'+state.projects.map(p=>'<option value="'+p.id+'"'+(p.id===projectId?' selected':'')+'>'+p.name+'</option>').join('');openModal('meeting-modal');}
+function saveMeeting(){const title=document.getElementById('m-title').value.trim();if(!title){showToast('Title required','danger');return;}const pid=document.getElementById('m-project').value,proj=state.projects.find(p=>p.id===pid);state.meetings.push({id:uid(),title,projectId:pid,projectName:proj?.name||'',facilitator:document.getElementById('m-facilitator').value,attendees:document.getElementById('m-attendees').value,date:document.getElementById('m-date').value,type:document.getElementById('m-type').value,notes:document.getElementById('m-notes').value});save();closeModal('meeting-modal');showToast('Meeting saved','success');if(currentPage==='meetings')renderMeetings();}
+function deleteMeeting(id){state.meetings=state.meetings.filter(m=>m.id!==id);save();}
+function openNewMilestone(projectId){['ms-name','ms-owner','ms-desc'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('ms-date').value=new Date(Date.now()+30*86400000).toISOString().split('T')[0];document.getElementById('ms-status').value='Pending';const sel=document.getElementById('ms-project');sel.innerHTML='<option value="">General</option>'+state.projects.map(p=>'<option value="'+p.id+'"'+(p.id===projectId?' selected':'')+'>'+p.name+'</option>').join('');openModal('milestone-modal');}
+function saveMilestone(){const name=document.getElementById('ms-name').value.trim();if(!name){showToast('Name required','danger');return;}const pid=document.getElementById('ms-project').value,proj=state.projects.find(p=>p.id===pid);state.milestones.push({id:uid(),name,projectId:pid,projectName:proj?.name||'',owner:document.getElementById('ms-owner').value,date:document.getElementById('ms-date').value,status:document.getElementById('ms-status').value,desc:document.getElementById('ms-desc').value});save();closeModal('milestone-modal');showToast('Milestone added','success');if(currentPage==='milestones')renderMilestonesPage();}
+function deleteMilestone(id){state.milestones=state.milestones.filter(m=>m.id!==id);save();}
+function openNewChange(projectId){['cr-requestor','cr-desc'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('cr-date').value=new Date().toISOString().split('T')[0];document.getElementById('cr-impact').value='Medium';document.getElementById('cr-approval').value='Pending';const sel=document.getElementById('cr-project');sel.innerHTML='<option value="">Select project</option>'+state.projects.map(p=>'<option value="'+p.id+'"'+(p.id===projectId?' selected':'')+'>'+p.name+'</option>').join('');openModal('change-modal');}
+function saveChange(){const desc=document.getElementById('cr-desc').value.trim();if(!desc){showToast('Description required','danger');return;}const pid=document.getElementById('cr-project').value,proj=state.projects.find(p=>p.id===pid);state.changes.push({id:uid(),desc,projectId:pid,projectName:proj?.name||'',requestor:document.getElementById('cr-requestor').value,date:document.getElementById('cr-date').value,impact:document.getElementById('cr-impact').value,approval:document.getElementById('cr-approval').value});save();closeModal('change-modal');showToast('Change request saved','success');if(currentPage==='changes')renderChanges();}
+function deleteChange(id){state.changes=state.changes.filter(c=>c.id!==id);save();}
+function openNewResource(){['res-name','res-role','res-dept','res-email'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('res-capacity').value='100';document.getElementById('res-workload').value='80';openModal('resource-modal');}
+function saveResource(){const name=document.getElementById('res-name').value.trim();if(!name){showToast('Name required','danger');return;}state.resources.push({id:uid(),name,role:document.getElementById('res-role').value,dept:document.getElementById('res-dept').value,email:document.getElementById('res-email').value,capacity:+document.getElementById('res-capacity').value||100,workload:+document.getElementById('res-workload').value||80});save();closeModal('resource-modal');showToast('Resource added','success');if(currentPage==='resources')renderResources();}
+function deleteResource(id){state.resources=state.resources.filter(r=>r.id!==id);save();}
+// ── EXPORT/IMPORT ──
+function exportJSON(){const b=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='PMO_'+new Date().toISOString().split('T')[0]+'.json';a.click();showToast('Data exported','success');}
+function exportCSV(){const cols=['name','program','bu','pm','sponsor','status','priority','phase','health','progress','budget','spent','start','end'];const h=cols.join(',');const rows=state.projects.map(p=>cols.map(c=>'"'+(p[c]||'')+'"').join(','));const b=new Blob([[h,...rows].join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='PMO_Projects_'+new Date().toISOString().split('T')[0]+'.csv';a.click();showToast('CSV exported','success');}
+function importData(){document.getElementById('import-file').click();}
+function handleImport(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const i=JSON.parse(ev.target.result);if(i.projects!==undefined){state={...state,...i};save();showToast('Data imported successfully','success');navigate(currentPage);}else showToast('Invalid file format','danger');}catch{showToast('Parse error','danger');}};r.readAsText(f);e.target.value='';}
+function confirmClearData(){confirm2('Clear All Data','This permanently deletes ALL data. Cannot be undone.',()=>{state={projects:[],activities:[],risks:[],issues:[],actions:[],meetings:[],milestones:[],changes:[],resources:[],settings:state.settings};save();showToast('All data cleared','success');navigate('dashboard');});}
+// ── SAMPLE DATA ──
+function loadSampleData(){
+  confirm2('Load Sample Data','Add sample projects to your portfolio?',()=>{
+    const d=o=>new Date(Date.now()+o*86400000).toISOString().split('T')[0];
+    const p1={id:uid(),name:'Digital Transformation Initiative',program:'Digital 2025',bu:'Technology',sponsor:'Jane Mitchell',pm:'Alex Carter',status:'On Track',priority:'Critical',phase:'Execution',health:'Green',riskLevel:'Medium',progress:68,budget:2500000,spent:1620000,start:d(-120),end:d(60),dept:'IT',desc:'Enterprise-wide digital transformation.',created:new Date().toISOString()};
+    const p2={id:uid(),name:'ERP System Upgrade',program:'Core Systems',bu:'Finance',sponsor:'Robert Chen',pm:'Maria Santos',status:'At Risk',priority:'High',phase:'Execution',health:'Amber',riskLevel:'High',progress:42,budget:800000,spent:420000,start:d(-90),end:d(30),dept:'Finance',desc:'SAP ERP upgrade with custom integrations.',created:new Date().toISOString()};
+    const p3={id:uid(),name:'Data Analytics Platform',program:'Data Strategy',bu:'Analytics',sponsor:'Tom Bradley',pm:'Sara Nguyen',status:'Delayed',priority:'Critical',phase:'Execution',health:'Red',riskLevel:'Critical',progress:31,budget:1200000,spent:780000,start:d(-180),end:d(-10),dept:'Analytics',desc:'Enterprise BI platform.',created:new Date().toISOString()};
+    const p4={id:uid(),name:'Cloud Migration Phase 2',program:'Cloud First',bu:'Technology',sponsor:'Jane Mitchell',pm:'Chris Lee',status:'On Track',priority:'Medium',phase:'Execution',health:'Green',riskLevel:'Low',progress:55,budget:600000,spent:315000,start:d(-60),end:d(90),dept:'IT',desc:'Migrate workloads to AWS.',created:new Date().toISOString()};
+    state.projects.push(p1,p2,p3,p4);
+    state.activities.push({id:uid(),name:'Requirements Gathering',projectId:p1.id,projectName:p1.name,owner:'Alex Carter',dept:'IT',start:d(-120),end:d(-90),status:'Completed',priority:'High',progress:100,critical:'true'},{id:uid(),name:'Core Development',projectId:p1.id,projectName:p1.name,owner:'Dev Team',dept:'IT',start:d(-60),end:d(30),status:'In Progress',priority:'Critical',progress:65,critical:'true'},{id:uid(),name:'Database Migration',projectId:p2.id,projectName:p2.name,owner:'DBA Team',dept:'Finance',start:d(-30),end:d(20),status:'Blocked',priority:'Critical',progress:20,critical:'true'});
+    state.risks.push({id:uid(),name:'Key resource departure risk',projectId:p1.id,projectName:p1.name,owner:'Alex Carter',probability:3,impact:4,mitigation:'Cross-train team members',date:d(30),status:'Monitoring'},{id:uid(),name:'Data migration data loss',projectId:p3.id,projectName:p3.name,owner:'Sara Nguyen',probability:4,impact:5,mitigation:'Full backup before migration',date:d(-5),status:'Open'},{id:uid(),name:'Vendor delivery delay',projectId:p2.id,projectName:p2.name,owner:'Maria Santos',probability:4,impact:4,mitigation:'Escalate to vendor management',date:d(10),status:'Open'});
+    state.issues.push({id:uid(),name:'Integration API timeout errors',projectId:p1.id,projectName:p1.name,owner:'Dev Team',severity:'High',eta:d(7),resolution:'Optimize API calls',escalation:'Manager',status:'In Progress'},{id:uid(),name:'ERP UAT blocked by missing data',projectId:p2.id,projectName:p2.name,owner:'Maria Santos',severity:'Critical',eta:d(3),resolution:'Data team to provide cleansed data',escalation:'Director',status:'Open'});
+    state.milestones.push({id:uid(),name:'Phase 1 Complete',projectId:p1.id,projectName:p1.name,owner:'Alex Carter',date:d(14),status:'On Track',desc:'Phase 1 deliverables'},{id:uid(),name:'UAT Sign-off',projectId:p2.id,projectName:p2.name,owner:'Maria Santos',date:d(21),status:'At Risk',desc:'UAT approval'},{id:uid(),name:'Platform Go-Live',projectId:p3.id,projectName:p3.name,owner:'Sara Nguyen',date:d(-5),status:'Missed',desc:'Production launch'});
+    state.actions.push({id:uid(),name:'Review data migration plan with DBA',owner:'Maria Santos',due:d(-3),status:'Open',priority:'Critical',category:'Technical'},{id:uid(),name:'Schedule vendor escalation call',owner:'Alex Carter',due:d(2),status:'Open',priority:'High',category:'Vendor'},{id:uid(),name:'Update project risk register',owner:'Sara Nguyen',due:d(7),status:'In Progress',priority:'Medium',category:'PMO'});
+    state.resources.push({id:uid(),name:'Alex Carter',role:'Senior PM',dept:'IT',email:'alex@company.com',capacity:100,workload:115},{id:uid(),name:'Maria Santos',role:'Project Manager',dept:'Finance',email:'maria@company.com',capacity:100,workload:85},{id:uid(),name:'Sara Nguyen',role:'PM / Analyst',dept:'Analytics',email:'sara@company.com',capacity:100,workload:130});
+    state.meetings.push({id:uid(),title:'Weekly Portfolio SteerCo',projectId:'',projectName:'Portfolio',facilitator:'Alex Carter',attendees:'All PMs, Sponsors',date:d(-2),type:'Steering Committee',notes:'Discussed ERP delays. Decision: escalate data platform. Actions assigned to all PMs.'});
+    save();showToast('Sample data loaded','success');navigate('dashboard');
+  });
+}
+// ── INIT ──
+load();
+window._navigateFn = navigate;  // expose for Firebase real-time listener
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('company-name-display').textContent=state.settings.companyName||'ExxonMobil Project Plan';
+  renderDashboard();updateOverdueBadge();
+  document.querySelectorAll('.modal-custom').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');}));
+});
+
+// ── CUSTOM TOOLTIP SYSTEM ──
+(function(){
+  const tip = document.createElement('div');
+  tip.className = 'tt';
+  tip.style.opacity = '0';
+  tip.style.display = 'none';
+  document.body.appendChild(tip);
+  let hTimer, dTimer;
+  document.addEventListener('mouseover', e => {
+    const el = e.target.closest('[title],[data-tip]');
+    if (!el) return;
+    const txt = el.getAttribute('data-tip') || el.getAttribute('title');
+    if (!txt) return;
+    // Temporarily remove title to suppress native tooltip
+    if (el.hasAttribute('title')) { el.setAttribute('data-tip', txt); el.removeAttribute('title'); }
+    clearTimeout(dTimer);
+    hTimer = setTimeout(() => {
+      tip.textContent = txt;
+      tip.style.display = 'block';
+      tip.style.opacity = '0';
+      positionTip(e);
+      requestAnimationFrame(() => { tip.style.opacity = '1'; });
+    }, 350);
+  });
+  document.addEventListener('mousemove', e => {
+    if (tip.style.display === 'block') positionTip(e);
+  });
+  document.addEventListener('mouseout', e => {
+    const el = e.target.closest('[data-tip]');
+    if (el) { el.setAttribute('title', el.getAttribute('data-tip')); el.removeAttribute('data-tip'); }
+    clearTimeout(hTimer);
+    dTimer = setTimeout(() => { tip.style.opacity = '0'; setTimeout(() => { tip.style.display = 'none'; }, 120); }, 100);
+  });
+  function positionTip(e) {
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let x = e.clientX - tw/2, y = e.clientY - th - 14;
+    if (x < 6) x = 6;
+    if (x + tw > window.innerWidth - 6) x = window.innerWidth - tw - 6;
+    if (y < 6) y = e.clientY + 16;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+})();
+
+</script>
+</body>
+</html>
